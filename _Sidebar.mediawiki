@@ -4,3 +4,4 @@
 * [[index_introduce | 索引选择规则]]
 * [[upgrade_BaikalStore | BaikalStore升级到最新版本的步骤]]
 * [[user_guide | 用户手册]]
+* [[baikaldb_sysbench | 性能测试sysbench]]
