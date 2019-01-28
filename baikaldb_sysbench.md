@@ -19,7 +19,7 @@
 命令
 
 ```
-host='group.opera-e0-baikaldb-000-mix.FENGCHAO.all.serv'
+host='xxx'
 port=28282
 user='root'
 passwd='root'
@@ -60,7 +60,7 @@ storage_engine="rocksdb"
 命令
 
 ```
-host='group.opera-e0-baikaldb-000-mix.FENGCHAO.all.serv'
+host='xxx'
 port=28282
 user='root'
 passwd='root'
@@ -101,7 +101,7 @@ storage_engine="rocksdb"
 命令：
 
 ```
-host='group.opera-e0-baikaldb-000-mix.FENGCHAO.all.serv'
+host='xxx'
 port=28282
 user='root'
 passwd='root'
