@@ -5,7 +5,8 @@
 ## Getting Started
 * [Compile](https://github.com/baidu/BaikalDB/wiki/Compile)
 * [Installation](https://github.com/baidu/BaikalDB/wiki/Installation)
-* [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide)
+* [Create First Table](https://github.com/baidu/BaikalDB/wiki/Create-Table)
+* [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 
 ## Design Documment
