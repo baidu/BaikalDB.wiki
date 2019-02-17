@@ -5,5 +5,5 @@
 * [[Sysbench | 性能测试]]
 * [[Transaction | 分布式事务实现]]
 * [[Index Selection | 索引选择规则]]
-* [[Upgrade BaikalStore | BaikalStore升级到最新版本的步骤]]
+* [[Upgrade BaikalStore | BaikalStore升级]]
 
