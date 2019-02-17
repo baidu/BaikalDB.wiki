@@ -1,5 +1,7 @@
 '''Contents'''
-* [[Home | BaikalDB Wiki]]
+* [[BaikalDB介绍 | BaikalDB介绍]]
+* [[BaikalDB Introduction | BaikalDB Introduction]]
+
 * [[BaikalDB分布式事务实现 | 分布式事务实现]]
 * [[index_introduce | 索引选择规则]]
 * [[upgrade_BaikalStore | BaikalStore升级到最新版本的步骤]]
