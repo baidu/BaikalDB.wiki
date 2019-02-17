@@ -25,23 +25,6 @@ BaikalDB 的主要特性如下：
 * BaikalMeta 负责元信息管理，包括分区，容量，权限，均衡等， Raft 保障的3副本部署，Meta 宕机只影响数据无法扩容迁移，不影响数据读写。
 * BaikaDB 负责前端SQL解析，查询计划生成执行，无状态全同构多实例部署，宕机实例数不超过 qps 承载极限即可。
 
-
-
-### Create Table
-```
-CREATE TABLE `test_table` (
-  `userid` int(11) NOT NULL,
-  `username` varchar(50) NOT NULL,
-  `birthdate` DATE NOT NULL,
-  `register_time` DATETIME NOT NULL,
-  `user_desc` TEXT NOT NULL,
-  PRIMARY KEY (`userid`),
-  KEY `name_key` (`username`),
-  FULLTEXT KEY `desc_key` (`user_desc`)
-) ENGINE=Rocksdb DEFAULT CHARSET=gbk AVG_ROW_LENGTH=100 COMMENT='{"comment":"", "resource_tag":"", "namespace":"TEST_NAMESPACE"}';
-```
-建表语句中，列定义中暂不支持注释。建表成功后，表信息从BaikalMeta同步到BaikalDB需要10-30s的间隔。同步完成后才能通过show tables和desc table查到表信息。
-
 ### baikalStore升级到新版本注意事项
 如果线上运行版本是2018年12月25号(包括)以前提交的版本，若要升级到最新版，需要按照以下步骤进行滚动升级：
 1. 先将线上所有baikalStore实例升级到no_snapshot_compatible分支的最新版本。该版本是一个中间版本，其中的add_peer操作会失败。
