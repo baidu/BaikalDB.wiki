@@ -1,9 +1,9 @@
 '''Contents'''
-* [[BaikalDB介绍 | BaikalDB介绍]]
-* [[BaikalDB Introduction | BaikalDB Introduction]]
+* [[Home | BaikalDB介绍]]
+* [[Home EN | BaikalDB Introduction ]]
+* [[User Guide | 用户手册]]
+* [[Sysbench | 性能测试]]
+* [[Transaction | 分布式事务实现]]
+* [[Index Selection | 索引选择规则]]
+* [[Upgrade BaikalStore | BaikalStore升级到最新版本的步骤]]
 
-* [[BaikalDB分布式事务实现 | 分布式事务实现]]
-* [[index_introduce | 索引选择规则]]
-* [[upgrade_BaikalStore | BaikalStore升级到最新版本的步骤]]
-* [[user_guide | 用户手册]]
-* [[baikaldb_sysbench | 性能测试sysbench]]
