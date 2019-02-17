@@ -1,17 +1,16 @@
-'''Contents'''
 ## Introdution
-* [[Home | BaikalDB介绍]]
-* [[Home EN | BaikalDB Introduction ]]
+* [BaikalDB介绍](https://github.com/baidu/BaikalDB/wiki/Home)
+* [BaikalDB Introduction](https://github.com/baidu/BaikalDB/wiki/Home-EN)
 
 ## Getting Started
-* [[User Guide | User Guide]]
-* [[Index Selection | 索引选择规则]]
+* [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide)
+* [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 
 ## Design Documment
-* [[Transaction | 分布式事务实现]]
+* [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transction)
 
 ## Perfomance
-* [[Sysbench | 性能测试]]
+* [性能测试](https://github.com/baidu/BaikalDB/wiki/Sysbench)
 
 ## Communication
 * [Submit an issue](https://github.com/baidu/BaikalDB/issues/new)
@@ -21,7 +20,7 @@
 * [Change Log](https://github.com/baidu/BaikalDB/blob/master/CHANGELOG.md)
 
 ## Migration Guide
-* [[Upgrade BaikalStore | BaikalStore升级]]
+* [BaikalStore升级](https://github.com/baidu/BaikalDB/wiki/Upgrade-BaikalStore)
 
 
 
