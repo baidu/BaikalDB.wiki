@@ -25,22 +25,6 @@ BaikalDB 的主要特性如下：
 * BaikalMeta 负责元信息管理，包括分区，容量，权限，均衡等， Raft 保障的3副本部署，Meta 宕机只影响数据无法扩容迁移，不影响数据读写。
 * BaikaDB 负责前端SQL解析，查询计划生成执行，无状态全同构多实例部署，宕机实例数不超过 qps 承载极限即可。
 
-## 编译步骤
-外部编译使用[bazel构建工具](https://www.bazel.build)
-### Ubuntu 16.04
-* [安装bazel](https://docs.bazel.build/versions/master/install-ubuntu.html) 推荐0.18.1或者更早的版本，较新的版本可能存在语法兼容性问题，我们正在努力解决。
-* 安装flex, bison, openssl库：
-  sudo apt-get install flex bison libssl-dev
-* 安装g++ (版本不低于4.8.2)：
-  sudo apt-get install g++
-* bazel build //:all
-
-### CentOS 7
-* [安装bazel](https://docs.bazel.build/versions/master/install-redhat.html)。
-* sudo yum install flex bison patch openssl-devel
-* sudo yum install gcc-c++ (版本不低于4.8.2)
-* bazel build //:all
-
 ## 部署方式
 ### 前言
 * BaikalDB 有三个模块组成，分别为BaikalMeta, BaikalStore, BaikalDB
