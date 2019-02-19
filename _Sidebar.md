@@ -4,7 +4,7 @@
 
 ## Getting Started
 * [编译](https://github.com/baidu/BaikalDB/wiki/Compile)
-* [安装](https://github.com/baidu/BaikalDB/wiki/Installation)
+* [部署](https://github.com/baidu/BaikalDB/wiki/Installation)
 * [建表说明](https://github.com/baidu/BaikalDB/wiki/Create-Table)
 * [用户手册](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
