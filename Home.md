@@ -1,14 +1,11 @@
 [English Version](Home-EN.md)
 
 # BaikalDB
-BaikalDB是一个分布式可扩展的存储系统，支持PB级结构化数据的随机实时读写。
-提供MySQL接口，支持常用的SELECT，UPDATE，INSERT，DELETE语法。
+   BaikalDB是一个分布式可扩展的存储系统，支持PB级结构化数据的随机实时读写。
 
-提供各种WHERE过滤、GROUP BY聚合，HAVING过滤，ORDER BY排序等功能，用户可以组合实现各种在线OLAP需求，具备秒级别的亿级数据扫描聚合能力。
+   提供MySQL接口，支持常用的SELECT，UPDATE，INSERT，DELETE语法。提供各种WHERE过滤、GROUP BY聚合，HAVING过滤，ORDER BY排序等功能，用户可以组合实现各种在线OLAP需求，具备秒级别的亿级数据扫描聚合能力。另外，为了满足各种业务的检索需求，该系统内置全文检索需求，满足大部分快速检索的业务场景。
 
-另外，为了满足各种业务的检索需求，该系统内置全文检索需求，满足大部分快速检索的业务场景。
-
-在虚拟化部署方面，该系统采用share-nothing的架构，可部署在容器中，也实现了多租户隔离，有自定义用户的身份识别和权限访问控制等功能。
+   在虚拟化部署方面，该系统采用share-nothing的架构，可部署在容器中，也实现了多租户隔离，有自定义用户的身份识别和权限访问控制等功能。
 
 BaikalDB 的主要特性如下：
 
