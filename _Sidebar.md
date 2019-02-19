@@ -1,6 +1,6 @@
 ## Introdution
-* [BaikalDB 介绍](https://github.com/baidu/BaikalDB/wiki/Home)
-* [BaikalDB Introduction](https://github.com/baidu/BaikalDB/wiki/Home-EN)
+* [BaikalDB 介绍](https://github.com/baidu/BaikalDB/wiki/Home-CN)
+* [BaikalDB Introduction](https://github.com/baidu/BaikalDB/wiki/Home)
 
 ## Getting Started
 * [Compile](https://github.com/baidu/BaikalDB/wiki/Compile-EN)
