@@ -3,9 +3,7 @@
 * [BaikalDB Introduction](https://github.com/baidu/BaikalDB/wiki/Home-EN)
 
 ## Getting Started
-* [编译](https://github.com/baidu/BaikalDB/wiki/Compile)
 * [Compile](https://github.com/baidu/BaikalDB/wiki/Compile-EN)
-* [部署](https://github.com/baidu/BaikalDB/wiki/Installation)
 * [Installation](https://github.com/baidu/BaikalDB/wiki/Installation-EN)
 * [Create Table Desc](https://github.com/baidu/BaikalDB/wiki/Create-Table)
 * [用户手册](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
