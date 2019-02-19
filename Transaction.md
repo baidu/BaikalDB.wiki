@@ -35,7 +35,7 @@ BaikalDB支持的事务相关gflags如下：
 ### 单语句事务的执行计划
 根据用户对一致性和性能的权衡，单DML语句可以开启或者关闭两阶段提交（2PC）功能。在2PC开启时，生成的查询计划如下图所示：
 
-![单语句事务的执行计划](https://github.com/baidu/BaikalDB/blob/master/docs/resources/single_stmt.png)
+![单语句事务的执行计划](https://github.com/baidu/BaikalDB/wiki/resources/single_stmt.png)
 
 其中PacketNode, CommitNode和所有的FetchNode均在baikaldb端执行，FetchNode的child在BaikalStore端执行。具体流程如下：
 1. CommitNode首先调用FetchNode1, 为了减少baikaldb和baikalStore之间的网络交互次数，FetchNode1并不会将StoreBegin（对应seq_id=1）立即发送到对应的baikalStore端并执行，而是缓存在baikaldb的当前mysql会话（NetworkSocket）中。
@@ -70,7 +70,7 @@ BaikalDB的连接实例上缓存了当前事务的所有已执行命令的执行
 
 下图展示了BaikalDB向BaikalStore发送事务命令时因为BaikalStore端前序命令的缺失导致重试的流程：
 
-![事务请求重试](https://github.com/baidu/BaikalDB/blob/master/docs/resources/txn_follow_up.png)
+![事务请求重试](https://github.com/baidu/BaikalDB/wiki/resources/txn_follow_up.png)
 
 #### 异常处理和恢复
 **BaikalDB与Client的连接超时** BaikalDB和Client之间的连接在超过connect_idle_timeout_s秒空闲后，会超时断开，此时如果连接上事务尚未提交，BaikalDB会向BaikalStore发送Rollback命令来回滚事务在Region上的修改操作。
@@ -88,11 +88,11 @@ BaikalDB的连接实例上缓存了当前事务的所有已执行命令的执行
 BaikalStore的每个Region包含一个TransactionPool实例，用于存放和管理当前Region上的事务实例。每个事务实例按序保存了该事务所有命令的执行计划（`Transaction::_cache_plan_map`）。
 由于每条操作都需要提交并应用到RAFT状态机中，我们可以按照每个事务操作对应一条RAFT日志的方式，但该方式由于多个事务的DML操作交叉执行会导致死锁。如下图所示
 
-![RAFT LOG中事务交叉执行导致死锁](https://github.com/baidu/BaikalDB/blob/master/docs/resources/raft_txn_deadlock.png)
+![RAFT LOG中事务交叉执行导致死锁](https://github.com/baidu/BaikalDB/wiki/resources/raft_txn_deadlock.png)
 
 BaikalStore依赖RAFT的串行化机制和RocksDB TransactionDB内部的锁处理机制来进行锁冲突的检测和解决。针对上述死锁问题，提出将每条事务的DML操作打包在一个RAFT LOG中执行。每个事务仅提交两条RAFT LOG：第一条包含BEGIN...PREPARE的命令集合；第二条包含COMMIT命令。Prepare之前的命令首先在Leader上执行并缓存，确保无锁冲突，待收到BaikalDB发来的Prepare命令后，将缓存的所有命令打包提交到RAFT状态机。当RAFT LOG中的指令在Leader上执行时，同样利用了seq_id的特性保证按序执行，不重不丢。最后COMMIT命令作为一条单独的RAFT LOG来执行。整个流程如下图所示。
 
-![执行方案](https://github.com/baidu/BaikalDB/blob/master/docs/resources/raft_2pc.png)
+![执行方案](https://github.com/baidu/BaikalDB/wiki/resources/raft_2pc.png)
 
 #### RAFT切主
 
@@ -112,4 +112,4 @@ BaikalStore依赖RAFT的串行化机制和RocksDB TransactionDB内部的锁处�
 
 下图显示了一个需要局部回滚的case（Region1 [-inf..k4) 表示region1的数据key的范围是负无穷到k4）。seq_id=2的Insert (k1, k8)在Region上执行失败，需要在后续命令执行前先回滚到seq_id=2之前的状态。
 
-![执行方案](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/resources/local_rollback.png)
+![执行方案](https://github.com/baidu/BaikalDB/wiki/resources/local_rollback.png)
