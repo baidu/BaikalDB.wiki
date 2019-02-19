@@ -64,7 +64,7 @@ BaikalDB支持的事务相关gflags如下：
 
 BaikalDB的连接实例上缓存了当前事务的所有已执行命令的执行计划（包括跳过执行直接做缓存的命令，如BEGIN命令和隐式单语句事务中的DML命令）。这些命令按照seq_id的顺序，保存在NetworkSocket.cache_plans结构中。缓存执行计划的作用包括两方面：一是减少BaikalDB和BaikalStore模块在两阶段提交过程中的rpc交互次数，进而降低事务的响应延迟；二是在Region分裂或RAFT切主（Leadership Transfer）时，新Region或者新Leader上需要从头开始执行事务命令，有了执行计划的缓存可以在这两种情况下快速重试。
 
-在[单语句事务的执行计划](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E5%AE%9E%E7%8E%B0#%E5%8D%95%E8%AF%AD%E5%8F%A5%E4%BA%8B%E5%8A%A1%E7%9A%84%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92)流程的1-2步中，我们提到BEGIN和DML语句都都跳过在Store上的执行，直接缓存在BaikalDB的连接上并返回，然后和第3步的PREPARE命令一起打包发送给BaikalStore去执行，即是利用了上述提到缓存作用一。
+在单语句事务的执行计划流程的1-2步中，我们提到BEGIN和DML语句都都跳过在Store上的执行，直接缓存在BaikalDB的连接上并返回，然后和第3步的PREPARE命令一起打包发送给BaikalStore去执行，即是利用了上述提到缓存作用一。
 
 而在多语句事务中，用户输入BEGIN命令（seq_id=1）也是跳过在BaikalStore上的执行而缓存后立即返回成功。对于seq_id=2的DML或SELECT命令，FetchNode将缓存的BEGIN命令和当前的DML/SELECT命令一起打包发送到BaikalStore执行，因为client需要在事务提交前看到DML/SELECT操作的执行的结果。后续命令（seq_id>=3）执行时在正常情况无需再发送缓存命令，除非BaikalStore因为某些原因导致前面的事务命令缺失，返回TXN_FOLLOW_UP错误码和last_seq_id，表明目标Region上已经执行到了last_seq_id命令，仍缺少last_seq_id+1...seq_id-1区间的命令，BaikalDB需要补发该区间的缓存命令进行重试。
 
