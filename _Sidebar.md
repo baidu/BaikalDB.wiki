@@ -20,7 +20,7 @@
 * [Open a pull request](https://github.com/baidu/BaikalDB/compare)
 
 ## Information
-* [Change Log](https://github.com/baidu/BaikalDB/blob/master/CHANGELOG.md)
+* [Change Log](https://github.com/baidu/BaikalDB/wiki/Change-Log)
 
 ## Migration Guide
 * [BaikalStore升级](https://github.com/baidu/BaikalDB/wiki/Upgrade-BaikalStore)
