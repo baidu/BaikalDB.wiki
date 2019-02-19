@@ -45,7 +45,7 @@ BaikalDB支持的事务相关gflags如下：
 
 ### 多语句事务的执行计划
 多语句事务是由BEGIN （或SET AUTOCOMMIT=0） ... COMMIT/ROLLBACK（SET AUTOCOMMIT=1）及其中间包围的若干条连续查询或修改语句组成的。
-![多语句事务的执行计划](https://github.com/baidu/BaikalDB/blob/master/docs/resources/multi_stmt_plan.png)
+![多语句事务的执行计划](https://github.com/baidu/BaikalDB/wiki/resources/multi_stmt_plan.png)
 
 上图展示了一个多语句事务的执行计划，每条用户语句（事务控制语句/DML语句/SELECT查询语句）对应一个执行计划树。每条语句的seq_id递增（Commit语句占用两个seq_id，因为内部会拆分成Prepare和Commit两条命令）。
 每个BaikalDB与Client的连接实例（NetworkSocket对象）上，保存了以下与事务相关的数据：
@@ -112,4 +112,4 @@ BaikalStore依赖RAFT的串行化机制和RocksDB TransactionDB内部的锁处�
 
 下图显示了一个需要局部回滚的case（Region1 [-inf..k4) 表示region1的数据key的范围是负无穷到k4）。seq_id=2的Insert (k1, k8)在Region上执行失败，需要在后续命令执行前先回滚到seq_id=2之前的状态。
 
-![执行方案](https://github.com/baidu/BaikalDB/blob/master/docs/resources/local_rollback.png)
+![执行方案](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/resources/local_rollback.png)
