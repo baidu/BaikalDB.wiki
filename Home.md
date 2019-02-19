@@ -15,7 +15,7 @@ BaikalDB 的主要特性如下：
 * 基于 RocksDB 实现单机存储，基于Multi Raft 协议（我们使用[braft库](https://github.com/brpc/braft)）保障副本数据一致性，基于brpc实现节点通讯交互。
 * 支持多租户，meta 信息共享，数据存储完全隔离。
 
-![BaikalDB架构简图](https://github.com/baidu/BaikalDB/blob/master/docs/resources/baikaldb_arch.png)
+![BaikalDB架构简图](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/resources/baikaldb_arch.png)
 
 其中
 * BaikalStore 负责数据存储，用 region 组织，三个 Store 的 三个region形成一个 Raft group 实现三副本，多实例部署，Store实例宕机可以自动迁移 Region数据。
