@@ -1,6 +1,4 @@
-[中文版](README_cn.md) \|[20181225前BaikalStore升级须知](docs/cn/upgrade_BaikalStore.md)
-
-[![Build Status](https://travis-ci.org/baidu/BaikalDB.svg?branch=master)](https://travis-ci.org/baidu/BaikalDB)
+[中文版](https://github.com/baidu/BaikalDB/wiki)
 
 # Introduction BaikalDB
 BaikalDB is a distributed enhanced structured database system.
