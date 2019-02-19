@@ -12,11 +12,11 @@ BaikalDB是一个分布式可扩展的存储系统，支持PB级结构化数据�
 
 BaikalDB 的主要特性如下：
 
-全自主化的容量管理，可以自动扩容和自动数据均衡，支持自动故障迁移，无单点，很容易实现云化，目前运行在Paas虚拟化平台之上。
-面向查询优化，支持各种二级索引，包括全文索引，支持常用的 OLAP 需求，支持层级模型。
-兼容 mysql 协议，对应用方提供 SQL 界面，支持高性能的Schema 加列。
-基于 RocksDB 实现单机存储，基于Multi Raft 协议（我们使用[braft库](https://github.com/brpc/braft)）保障副本数据一致性，基于brpc实现节点通讯交互。
-支持多租户，meta 信息共享，数据存储完全隔离。
+* 全自主化的容量管理，可以自动扩容和自动数据均衡，支持自动故障迁移，无单点，很容易实现云化，目前运行在Paas虚拟化平台之上。
+* 面向查询优化，支持各种二级索引，包括全文索引，支持常用的 OLAP 需求，支持层级模型。
+* 兼容 mysql 协议，对应用方提供 SQL 界面，支持高性能的Schema 加列。
+* 基于 RocksDB 实现单机存储，基于Multi Raft 协议（我们使用[braft库](https://github.com/brpc/braft)）保障副本数据一致性，基于brpc实现节点通讯交互。
+* 支持多租户，meta 信息共享，数据存储完全隔离。
 
 ![BaikalDB架构简图](https://github.com/baidu/BaikalDB/blob/master/docs/resources/baikaldb_arch.png)
 
