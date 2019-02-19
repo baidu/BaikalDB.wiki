@@ -7,7 +7,7 @@
 * [Compile](https://github.com/baidu/BaikalDB/wiki/Compile-EN)
 * [部署](https://github.com/baidu/BaikalDB/wiki/Installation)
 * [Installation](https://github.com/baidu/BaikalDB/wiki/Installation-EN)
-* [建表说明](https://github.com/baidu/BaikalDB/wiki/Create-Table)
+* [Create Table Desc](https://github.com/baidu/BaikalDB/wiki/Create-Table)
 * [用户手册](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 
