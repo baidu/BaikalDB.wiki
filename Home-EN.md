@@ -24,7 +24,7 @@ Users can migrate their data from MySQL to BaikalDB with very low cost, while sa
 * Ease of Deployment. BaikalDB has a list of sophisticated startup options (using gflags), but most of them can keep default for nomal usage. Deploying a BaikalDB cluster contains a few very simple steps. We deploy BaikalDB in hundreds of containers inside Baidu private cloud.
 * Multi-Tenant Data Isolation. For typical usage, multiple BaikalStore clusters with different resouce tags can be deployed to share a single BaikalMeta and BaikalDB cluster, and users can only access databases and tables with specific resource tags.
 
-![BaikalDB Architecture](https://github.com/baidu/BaikalDB/blob/master/docs/resources/baikaldb_arch.png)
+![BaikalDB Architecture](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/resources/baikaldb_arch.png)
 
 Above is the BaikalDB architecture figure, in which,
 * BaikalStore stores the table data. Data within a table may be partitioned into multiple regions, and each region is a Raft group, which has three peers located in different nodes. A peer can be migrated from one nodes to another for better load balance or data recovery after node crash.
