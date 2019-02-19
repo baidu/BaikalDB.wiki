@@ -1,12 +1,12 @@
 ## Introdution
-* [BaikalDB介绍](https://github.com/baidu/BaikalDB/wiki/Home)
+* [BaikalDB 介绍](https://github.com/baidu/BaikalDB/wiki/Home)
 * [BaikalDB Introduction](https://github.com/baidu/BaikalDB/wiki/Home-EN)
 
 ## Getting Started
 * [Compile](https://github.com/baidu/BaikalDB/wiki/Compile-EN)
 * [Installation](https://github.com/baidu/BaikalDB/wiki/Installation-EN)
 * [Create Table Desc](https://github.com/baidu/BaikalDB/wiki/Create-Table)
-* [用户手册](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
+* [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 
 ## Design Documment
@@ -23,7 +23,7 @@
 * [Change Log](https://github.com/baidu/BaikalDB/wiki/Change-Log)
 
 ## Migration Guide
-* [BaikalStore升级](https://github.com/baidu/BaikalDB/wiki/Upgrade-BaikalStore)
+* [BaikalStore 升级](https://github.com/baidu/BaikalDB/wiki/Upgrade-BaikalStore)
 
 
 
