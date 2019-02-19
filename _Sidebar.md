@@ -12,7 +12,7 @@
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 
 ## Design Documment
-* [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transction)
+* [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
 
 ## Perfomance
 * [性能测试](https://github.com/baidu/BaikalDB/wiki/Sysbench)
