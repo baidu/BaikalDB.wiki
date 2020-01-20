@@ -91,15 +91,15 @@ insert时如果指定了自增列的值，并且这个值大于系统分配的�
 
 # 举例说明
 
-`CREATE TABLE TEST.table (`
+`CREATE TABLE TEST.table (` 
   `id bigint(20) NOT NULL COMMENT '用户id',`
-  `clktype tinyint(1) NOT NULL DEFAULT '0' COMMENT '点击类型: 1凤巢无线; 2凤巢PC, 3feed',`
-  `time bigint(20) NOT NULL COMMENT '时间yyyyMMddHHmm',`
-  `clk int(10) NOT NULL DEFAULT '0' COMMENT '点击数',`
-  `cv int(10) NOT NULL DEFAULT '0' COMMENT '转化数',`
-  `addcv int(10) NOT NULL DEFAULT '0' COMMENT '回传转化数',`
-  `ctime datetime NOT NULL COMMENT '新建时间',`
-  `mtime datetime NOT NULL COMMENT '修改时间',`
+  `clktype tinyint(1) NOT NULL DEFAULT '0' ,`
+  `time bigint(20) NOT NULL ,`
+  `clk int(10) NOT NULL DEFAULT '0' ,`
+  `cv int(10) NOT NULL DEFAULT '0' ,`
+  `addcv int(10) NOT NULL DEFAULT '0' ,`
+  `ctime datetime NOT NULL ,`
+  `mtime datetime NOT NULL ,`
   `PRIMARY KEY (id, clktype, time),`
   `key index_id_time (id, time),`
   `KEY GLOBAL index_time (time)`
