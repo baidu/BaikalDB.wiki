@@ -92,17 +92,31 @@ insert时如果指定了自增列的值，并且这个值大于系统分配的�
 # 举例说明
 
 `CREATE TABLE TEST.table (`  
-  `id bigint(20) NOT NULL COMMENT '用户id',` 
+
+  `id bigint(20) NOT NULL 
+***
+` 
+
   `clktype tinyint(1) NOT NULL DEFAULT '0' ,` 
+
   `time bigint(20) NOT NULL ,` 
+
   `clk int(10) NOT NULL DEFAULT '0' ,` 
+
   `cv int(10) NOT NULL DEFAULT '0' ,` 
+
   `addcv int(10) NOT NULL DEFAULT '0' ,` 
+
   `ctime datetime NOT NULL ,` 
+
   `mtime datetime NOT NULL ,` 
+
   `PRIMARY KEY (id, clktype, time),` 
+
   `key index_id_time (id, time),` 
+
   `KEY GLOBAL index_time (time)` 
+
 `) ENGINE=Rocksdb DEFAULT CHARSET=gbk AVG_ROW_LENGTH=100 COMMENT='{"resource_tag":"cluster1", "namespace":"NS"}';` 
  
 如上表所示
@@ -114,3 +128,4 @@ insert时如果指定了自增列的值，并且这个值大于系统分配的�
 对于where time = 333；则可以用到index_time 全局索引，会先根据索引查找到主键，再通过主键查找到数据。
 
 
+****
