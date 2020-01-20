@@ -93,9 +93,7 @@ insert时如果指定了自增列的值，并且这个值大于系统分配的�
 
 `CREATE TABLE TEST.table (`  
 
-  `id bigint(20) NOT NULL 
-***
-` 
+  `id bigint(20) NOT NULL ` 
 
   `clktype tinyint(1) NOT NULL DEFAULT '0' ,` 
 
