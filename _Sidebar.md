@@ -8,7 +8,7 @@
 * [Create Table Desc](https://github.com/baidu/BaikalDB/wiki/Create-Table)
 * [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
-* [use ttl](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
+* [use ttl](https://github.com/baidu/BaikalDB/wiki/Use-TTL)
 
 ## Design Documment
 * [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
