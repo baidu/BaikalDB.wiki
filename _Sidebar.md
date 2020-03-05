@@ -9,6 +9,8 @@
 * [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 * [use ttl](https://github.com/baidu/BaikalDB/wiki/Use-TTL)
+* [sst备份恢复](https://github.com/baidu/BaikalDB/wiki/sst%E7%9A%84%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D)
+* [表的延迟删除与恢复](https://github.com/baidu/BaikalDB/wiki/%E8%A1%A8%E7%9A%84%E5%BB%B6%E8%BF%9F%E5%88%A0%E9%99%A4%E4%B8%8E%E6%81%A2%E5%A4%8D)
 
 ## Design Documment
 * [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
