@@ -1,3 +1,4 @@
+contribute by wy1433
 # cstore
 ## 概述
 BaikalStore默认采用行式存储，cstore为BaikalStore的engine模块提供了列存特性，CREATE TABLE时可以设置 `ENGINE=Rocksdb_cstore` 开启。
