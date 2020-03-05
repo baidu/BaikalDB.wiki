@@ -3,9 +3,10 @@
 
 `http://${store_ip}:${store_port}/StoreService/backup_region/download/${region_id}/data/${log_index}`
 
-## 上传sst
+## 上传sst(post)
 
 `http://${store_ip}:${store_port}/StoreService/backup_region/upload/${region_id}/data/${ingex_latest_sst}`
+body为备份的sst文件
 
 参数|解释
 -|-
