@@ -18,4 +18,4 @@ ${ingest_latest_sst}|store是否需要ingest最新的sst，1表示ingest，0表�
 文件名称格式为 regionid_date_logindex.sst
 
 baikalStore发送文件格式如下：
-(https://github.com/baidu/BaikalDB/wiki/resources/sst_newx.png)
+![文件格式](https://github.com/baidu/BaikalDB/wiki/resources/sst_newx.png)
