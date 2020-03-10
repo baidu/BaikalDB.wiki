@@ -75,7 +75,7 @@ STRING 长度限制64M，使用尽量不要超过1M
 
 * HyperLogLog类型
 
-HLL固定占用1k存储，直接使用impala的实现（HyperLogLog in Practice (paper from google with some improvements)）。HyperLogLog算法是用来估算UV(COUNT DISTINCT ），因此有一定的误差率。HLL相关的函数：hll_add，hll_merge，hll_estimate。聚合函数：hll_add_agg，hll_merge_agg。
+HLL最差时候占用12K存储，直接使用redis的实现（https://github.com/antirez/redis/blob/unstable/src/hyperloglog.c）。HyperLogLog算法是用来估算UV(COUNT DISTINCT ），因此有一定的误差率。HLL相关的函数：hll_add，hll_merge，hll_estimate。聚合函数：hll_add_agg，hll_merge_agg。
 
 - 日期时间
 
@@ -163,7 +163,7 @@ BaikalDB支持与MySQL类似的语法，具体用法参考MySQL
   - insert：
   - replace：覆盖已存在的数据
   - insert ignore：忽略已存在的数据
-  - insert … on duplicate update：已存在的数据使用update功能，update子句中可使用values(col)函数指定前面的数据
+  - insert … on duplicate key update：已存在的数据使用update功能，update子句中可使用values(col)函数指定前面的数据
 - update
 - delete
 
