@@ -11,6 +11,7 @@
 * [use ttl](https://github.com/baidu/BaikalDB/wiki/Use-TTL)
 * [sst备份恢复](https://github.com/baidu/BaikalDB/wiki/sst%E7%9A%84%E5%A4%87%E4%BB%BD%E4%B8%8E%E6%81%A2%E5%A4%8D)
 * [表的延迟删除与恢复](https://github.com/baidu/BaikalDB/wiki/%E8%A1%A8%E7%9A%84%E5%BB%B6%E8%BF%9F%E5%88%A0%E9%99%A4%E4%B8%8E%E6%81%A2%E5%A4%8D)
+* [region状态快速查看和恢复](https://github.com/baidu/BaikalDB/wiki/region%E7%8A%B6%E6%80%81%E5%BF%AB%E9%80%9F%E6%9F%A5%E7%9C%8B%E5%92%8C%E6%81%A2%E5%A4%8D%E8%AE%BE%E8%AE%A1)
 
 ## Design Documment
 * [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
