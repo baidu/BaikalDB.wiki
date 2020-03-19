@@ -6,12 +6,12 @@
 
 ## 0x02 region信息维护
 
-每一个region都是一个raft-group，正常情况下，region是三副本，设为(A,B,C)，A为leader。baikalStore会定期将region信息上报给MetaServer，其中Leader每隔30s上报一次，follower每个15min上报一次。
+每一个region都是一个raft-group，正常情况下，region是三副本，设为(A,B,C)，A为leader。baikalStore会定期将region信息上报给MetaServer，其中Leader每隔30s上报一次，follower每隔30min上报一次。
 
 | Role         | 上报间隔 |
 | :----------- | :------- |
 | Leader:A     | 30s      |
-| Follower:B,C | 15min    |
+| Follower:B,C | 30min    |
 
 MeteServer维护了一个_region_state_map记录region的状态（NORMAL or FAULTY）和Leader上报时的系统时间，Leader在3次心跳间隔未成功上报心跳该region状态会被置为FAULTY。只有region的Leader更新_region_state_map。
 
