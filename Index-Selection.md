@@ -4,7 +4,8 @@
 
 BaikalDB内部是有分片的，而且分片是按照主键范围划分。主键是聚簇索引。（注：聚簇索引的顺序就是数据的物理存储顺序，而对非聚簇索引的索引顺序与数据物理排列顺序无关。）
 
-除了主键外，**BaikalDB可选local index或global index。**。
+除了主键外，**BaikalDB可选local index或global index。**
+
 local index：索引数据与主表数据存储在一起，并且跟随主表的分片来分布。
 global index：索引数据与主表数据不存储在一起，索引数据有自己的分片规则。
 一般来说，在表数据量大的时候（亿行以上），**查询的时候每次都会带上主键前缀的，可以选择local index。查询的时候不带主键前缀，可以选择global index。**
