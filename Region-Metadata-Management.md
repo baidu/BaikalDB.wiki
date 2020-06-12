@@ -1,10 +1,11 @@
-# 一、查看
+# region状态快速查看和恢复设计
+## 一、查看
 
-## 0x01 instance信息维护
+### 0x01 instance信息维护
 
 每个实例每隔30s上报，Meta会置实例状态为PB::NORMAL，同时更新时间戳，如果实例3次心跳间隔还未上报心跳状态会被置为PB::FAULTY，超过60次心跳间隔还未上报心跳状态会置为pb::DEAD。
 
-## 0x02 region信息维护
+### 0x02 region信息维护
 
 每一个region都是一个raft-group，正常情况下，region是三副本，设为(A,B,C)，A为leader。baikalStore会定期将region信息上报给MetaServer，其中Leader每隔30s上报一次，follower每隔30min上报一次。
 
@@ -31,7 +32,7 @@ MeteServer维护了一个_region_state_map记录region的状态（NORMAL or FAUL
 | :------------------------- | :----------------------------------------------------------- |
 | 节点dead(长时间未上报心跳) | 节点长时间不上报心跳，meta认为节点dead，尝试删除region的raft-group中的这个节点的peer，删除条件：1.region满足副本条件(不满足先尝试add_peer) 2.region有leader(leader最近上报过心跳) |
 
-##  0x02 想解决的问题
+###  0x02 想解决的问题
 
 region的某个peer在遇到实例宕机，或者磁盘满导致peer的raft状态机ERROR，或者被误删除，这种情况下三副本一个副本不可用，导致可用性降低，一旦再有一个副本出问题，raft就选不了主。在迁移时meta只是根据实例状态判断是否可以迁移，可能实例状态是正常的但是region的peer是不可用的(磁盘满导致peer的raft状态ERROR，或者被误删除)。
 
@@ -40,7 +41,7 @@ region的某个peer在遇到实例宕机，或者磁盘满导致peer的raft状�
 1. 快速发现region的peer是否可用，以便及时调整
 2. region删除后有恢复能力
 
-# 二、恢复
+## 二、恢复
 
 1. meta维护region每个peer的状态，在Leader进行心跳上报时更新，这些状态作为参考，在负载均衡进行remove_peer时可以作为选择依
 2. region增加一个类似ttl的功能
@@ -57,7 +58,7 @@ region的某个peer在遇到实例宕机，或者磁盘满导致peer的raft状�
 
 4. 删除表操作也引入ttl功能
 
-# 三、设计实现
+## 三、设计实现
 
 meta根据region上报的心跳信息维护每个peer的状态在_region_peer_state_map中，为不同的状态定义了如下状态值：
 
@@ -100,7 +101,7 @@ if (peer_info.has_exist_leader() && !peer_info.exist_leader()) {
 }
 ```
 
-## 1.查询
+### 1.查询
 
 通过发送QUERY_REGION_PEER_STATUS指令给meta查询peer有问题的region的信息，有问题的peer包括
 
@@ -116,7 +117,7 @@ http://$1/MetaService/query
 
 查询目的是查看region peer状态信息，判断region是否有问题，给之后恢复提供帮助，因为meta的信息是定时上报的，所以有滞后，进行恢复时需要更多的信息指导。
 
-## 2.恢复
+### 2.恢复
 
 通过发送OP_RECOVERY_ALL_REGION指令给meta快速恢复有问题的region，包括两种
 
@@ -135,6 +136,6 @@ curl -d '{    "op_type" : "OP_RECOVERY_ALL_REGION",    "resource_tags" : ["atom"
 
 **恢复之前必做步骤**
 
-1.检查是否有实例挂掉(机器宕机，进程退出不存在)
+1. 检查是否有实例挂掉(机器宕机，进程退出不存在)
 
-2.检查实例是否卡住（因为压力过大没有及时上报心跳，磁盘满了）
+2. 检查实例是否卡住（因为压力过大没有及时上报心跳，磁盘满了）
