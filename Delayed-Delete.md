@@ -1,3 +1,4 @@
+# 数据表的延迟删除与恢复
 为了数据安全，baikaldb实现了表的延迟删除和region的延迟删除。
 
 1. 用户在删表操作后，默认meta信息会保留2天（meta的gflag：table_tombstone_gc_time_s），region(数据)会保留1天（store的gflag：region_delay_remove_timeout_s）
