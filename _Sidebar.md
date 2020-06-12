@@ -11,7 +11,7 @@
 * [use ttl](https://github.com/baidu/BaikalDB/wiki/Use-TTL)
 * [基于SST的备份恢复](https://github.com/baidu/BaikalDB/wiki/SST-Based-Backup-And-Restore)
 * [数据表的延迟删除与恢复](https://github.com/baidu/BaikalDB/wiki/Delayed-Delete)
-* [Region元信息管理]()
+* [Region元信息管理](https://github.com/baidu/BaikalDB/wiki/Region-Metadata-Management)
 
 ## Design Documment
 * [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
