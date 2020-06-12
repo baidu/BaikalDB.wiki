@@ -8,7 +8,7 @@
 * [Create Table Desc](https://github.com/baidu/BaikalDB/wiki/Create-Table)
 * [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
-* [use ttl](https://github.com/baidu/BaikalDB/wiki/Use-TTL)
+* [TTL使用](https://github.com/baidu/BaikalDB/wiki/TTL-Usage)
 * [基于SST的备份恢复](https://github.com/baidu/BaikalDB/wiki/SST-Based-Backup-And-Restore)
 * [数据表的延迟删除与恢复](https://github.com/baidu/BaikalDB/wiki/Delayed-Delete)
 * [Region元信息管理](https://github.com/baidu/BaikalDB/wiki/Region-Metadata-Management)
