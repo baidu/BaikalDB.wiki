@@ -1,10 +1,10 @@
+# BaikalDB在同程艺龙的应用实践（一）：BaikalDB高可用与HTAP特性实践
+
 > 本系列文章主要介绍 BaikalDB在同程艺龙的落地实践
 >
 > 作者简介：[王勇](https://github.com/wy1433 "王勇")，同程艺龙架构师，BaikalDB Column Store Contributor，专注于分布式数据库方向的研发工作
 >
 > 欢迎Star关注 BaikalDB ([github.com/baidu/BaikalDB](https://github.com/baidu/BaikalDB))
-
-# BaikalDB在同程艺龙的应用实践（一）：BaikalDB高可用与HTAP特性实践
 
 我们从2019年开始调研开源NewSQL数据库BaikalDB，尝试解决工作中遇到的一些实际问题，例如OLAP业务跑在行存数据库上查询速度慢，数据库跨中心部署高可用方案待完善，在近6个月的研究与实践中，我们向社区提交了列存特性，并使用BaikalDB分别部署了基于列存的OLAP类业务，基于行存的OLTP类业务，及基于双中心的高可用部署方案，有效的解决了相关问题，在这里做一个相关使用经验的分享，希望可以给遇到类似问题的同学提供参考。
 
