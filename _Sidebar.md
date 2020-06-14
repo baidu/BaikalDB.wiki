@@ -20,6 +20,9 @@
 ## Perfomance
 * [性能测试](https://github.com/baidu/BaikalDB/wiki/Sysbench)
 
+## User Case
+* [同程艺龙](https://github.com/baidu/BaikalDB/wiki/ly.com-Practice-Based-on-BaikalDB)
+
 ## Communication
 * [Submit an issue](https://github.com/baidu/BaikalDB/issues/new)
 * [Open a pull request](https://github.com/baidu/BaikalDB/compare)
