@@ -4,7 +4,14 @@
 2. a,b字段建联合索引，where b=3 能否用到索引？：不能用到，联合索引必须完全匹配前缀才能用到索引，例如where a=3 ；where a=3 and b=4;均可用到索引
 3. 只查询几行数据，但是耗时很久？：第一先确认是否建立二级索引加速查询，如果有二级索引还很慢，可以尝试`use index(index_name)`来指定索引
 
-
+# BaikalDB的逻辑划分和物理划分
+1. database、table含义和mysql相同
+2. BaikalDB增加了namespace的一层逻辑划分，不同namepsace下面可以创建同名的database。这块主要是内部使用的时候，有些业务创建的库名相同，然后我们采用单一metaserver设计，因此增加了namespace可以方便不同业务使用相同的库名。
+3. 由于对外接口依然是兼容mysql，所以namespace是和user绑定的，一个user只能绑定到一个namespace下面，因此一个user无法访问不同namespace下的库表。当然也无法做进一步的join操作等。
+4. 物理上划分，我们采用了resource_tag的概念。store启动时候需要配置resource_tag，建表的时候也必须指定resource_tag。
+5. 除了resource_tag，还有机房的划分，一个表只能建立在一个resource_tag上，但是可以通过dists划分多个机房，比如"replica_num":3, "dists": [ {"logical_room":"bj", "count":1}, {"logical_room":"nj", "count":1}, {"logical_room":"gz", "count":1} ]，表示3个副本，nj，bj，gz三个逻辑机房各分配一个副本
+6. 机房分位逻辑机房和物理机房，一个逻辑机房可以包含不同物理机房，这份映射关系保存在meta里。一般我们同一个城市建一个逻辑机房包含了该城市所有idc。store可以配置-default_physical_room来配置物理机房，meta那边会转换成逻辑机房。
+7. 同一个meta下，数据的搬迁非常方便：使用脚本update_resource_tag.sh可以改变表的resource_tag；update_dists.sh可以改变不同副本的机房分布。
 
 # 索引类型
 
