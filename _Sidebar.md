@@ -14,7 +14,7 @@
 * [Region元信息管理](https://github.com/baidu/BaikalDB/wiki/Region-Metadata-Management)
 
 ## Baikal-Client
-* [使用说明]https://github.com/baidu/BaikalDB/wiki/baikal-cleint-usage
+* [使用说明](https://github.com/baidu/BaikalDB/wiki/baikal-cleint-usage)
 
 ## Design Documment
 * [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
