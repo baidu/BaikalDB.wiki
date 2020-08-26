@@ -4,7 +4,7 @@ baikal-client是一个mysql连接池的lib，内部使用mariadb的client建立�
 
 # 内部架构
 
-![GitHub set up]()
+![client-arch](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/resources/baikal-client-arch.jpeg)
 
 管理类：Manager，一般情况，全局应该只分配管理类，负责管理不同的数据源Service
 
