@@ -1,6 +1,6 @@
 # 概述
 
-baikal-client是一个mysql连接池的lib，内部使用mariadb的client建立连接。支持mysql实例故障识别和剔除。支持分库分表的配置和识别。
+baikal-client是一个mysql连接池的lib，内部使用mariadb的异步接口（业务代码运行在bthread中就不会阻塞pthread，运行在pthread中则无优化）client建立连接。支持mysql实例故障识别和剔除。支持分库分表的配置和识别。
 
 # 内部架构
 
