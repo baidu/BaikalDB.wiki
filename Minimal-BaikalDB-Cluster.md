@@ -12,6 +12,9 @@ cd insider-preview
 docker-compose up
 ```
 ## 体验使用
-执行 mysql -h127.0.0.1 -P28282 -uroot -proot登录
+``` 
+#登录
+mysql -h127.0.0.1 -P28282 -uroot -proot
 >use TestDB；
 >create/select/insert ..
+```
