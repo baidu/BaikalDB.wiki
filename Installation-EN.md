@@ -39,6 +39,6 @@
   * -meta_server_bns=xx.xx.xx.xx:8010,xx.xx.xx.xx:8010,xx.xx.xx.xx:8010 // list of baikalMeta instance ip+port
   * -baikal_port=28282
   * -fetch_instance_id=true
-* run script to create baikaldb instance meta-table:
+* run script to create baikaldb instance meta-table:  
   **sh create_internal_table.sh meta_leader_ip:port**
 * run baikaldb instance: nohup bin/baikaldb &
