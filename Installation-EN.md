@@ -40,5 +40,5 @@
   * -baikal_port=28282
   * -fetch_instance_id=true
 * run script to create baikaldb instance meta-table:
-  sh create_internal_table.sh meta_leader_ip:port
+  ** sh create_internal_table.sh meta_leader_ip:port **
 * run baikaldb instance: nohup bin/baikaldb &
