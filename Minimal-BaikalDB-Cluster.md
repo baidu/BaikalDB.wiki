@@ -2,7 +2,8 @@
 ```
 git clone ...
 cd insider-preview
-docker-compose up
+OS=ubuntu-18.04 docker-compose up
+#可选的系统版本包括 ubuntu-16.04 ubuntu-18.04 ubuntu-20.04 centos-7 centos-8
 ```
 ## 体验使用
 ``` 
