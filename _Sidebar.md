@@ -8,7 +8,7 @@
 * [Create Table Desc](https://github.com/baidu/BaikalDB/wiki/Create-Table)
 * [User Guide](https://github.com/baidu/BaikalDB/wiki/User-Guide)
 * [使用Docker Compose快速体验](https://github.com/baidu/BaikalDB/wiki/Minimal-BaikalDB-Cluster) 
-* [使用ansible部署BaikalDB集群](https://github.com/baidu/BaikalDB/wiki/Ansible-for-BaikalDB) 
+* [使用Ansible部署BaikalDB集群](https://github.com/baidu/BaikalDB/wiki/Ansible-for-BaikalDB) 
 * [使用Prometheus监控BaikalDB指标](https://github.com/baidu/BaikalDB/wiki/Prometheus-for-BaikalDB) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 * [TTL使用](https://github.com/baidu/BaikalDB/wiki/TTL-Usage)
