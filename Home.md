@@ -1,4 +1,4 @@
-[中文版](https://github.com/baidu/BaikalDB/wiki)
+[中文版](https://github.com/baidu/BaikalDB/wiki/Home-CN)
 
 # Introduction BaikalDB
 BaikalDB is a distributed enhanced structured database system.
