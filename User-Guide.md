@@ -211,7 +211,7 @@ BaikalDB支持与MySQL类似的语法，具体用法参考MySQL
 | now            | DATETIME  | 返回当前时间，精确到us                                       |
 | unix_timestamp | UINT32    | 若无参数则返回当前的时间戳，也可接收一个时间类型，返回对应的时间戳 |
 | from_unixtime  | TIMESTAMP | 给定一个int32的时间戳，返回内部TIMESTAMP类型`2018-01-01 23:11:11` |
-| date_format    | STRING    | 目前同strftime http://www.runoob.com/cprogramming/c-function-strftime.html |
+| date_format    | STRING    | 同Mysql：https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html#function_date-format |
 | timestampdiff  | INT64     | 返回两个时间差，详见MySQL，不过单位只支持SECOND，MINUT，HOUR，DAY |
 | timediff       | TIME      | 返回两个时间的差，详见MySQL                                  |
 
