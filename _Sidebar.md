@@ -23,6 +23,7 @@
 ## Design Documment
 * [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
 * [列式存储引擎](https://github.com/baidu/BaikalDB/wiki/Column-Store)
+* [sql闪回](https://github.com/baidu/BaikalDB/wiki/sql%E9%97%AA%E5%9B%9E)
 
 ## Perfomance
 * [性能测试](https://github.com/baidu/BaikalDB/wiki/Sysbench)
