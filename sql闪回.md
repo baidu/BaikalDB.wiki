@@ -5,6 +5,7 @@
 人为update | 非标操作刷错数据 | 小数据量快速闪回
 case：否词 ~ 刷全表 | 产生20G+binlog，load数据和执行回滚耗时长 | 需要考虑大量binlog情况下怎样提高回滚速度
 刷库风险 | 刷库一般设计了回滚流程，主要应对过程中产生的不符合预期状况 | 同上
+![image](https://github.com/baidu/BaikalDB/assets/40157860/f49ae542-c7f4-4616-97cd-2c444ff3e90c)
 
 
 </div><div class="mp-table-serialize-flag"><br/></div></div><div class="mp-paragraph-wrapper" data-morpho-type="paragraph" style="text-align:left;padding-left:0px" data-slate-node="element">SQL闪回功能定位：回滚误操作的SQL，使数据快速恢复到正常状态，不涉及或涉及少量的业务逻辑。</div><h1 class="mp-heading" data-morpho-type="heading" data-uuid="141c59a0-71f2-11ed-962d-3be4ac16256c" data-indent="0" data-slate-node="element" style="text-align:left;padding-left:0px">实现方案</h1>
