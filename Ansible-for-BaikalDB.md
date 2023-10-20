@@ -20,7 +20,8 @@ Ansible需要安装在一台发布机上，通过建立信任关系，对多台�
 | db       | xx.xx.xx.99, xx.xx.xx.136, xx.xx.xx.156 |
 
 每台机器需要修改/etc/hosts来设置自己的主机名，例如
-xx.xx.xx.99 hostname1
+
+```xx.xx.xx.99 hostname1```
 
 ### 2. 安装ansible
 
