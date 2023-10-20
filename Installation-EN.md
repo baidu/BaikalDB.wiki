@@ -12,7 +12,7 @@
 * add configuration file（conf/gflags.conf), below is a simple configuration:
   * -meta_replica_number=1 // peer(replica) number, 1 is okay for demo, 3 is recommended for product.
   * -meta_port=8010        // instance port
-  * -meta_server_bns=xx.xx.xx.xx:8010,xx.xx.xx.xx:8010,xx.xx.xx.xx:8010 // The IP+Port list of all instances
+  * -meta_server_bns=xx.xx.xx.xx:8010,xx.xx.xx.xx:8010,xx.xx.xx.xx:8010 // The IP+Port list of all instances，Real IP, not 127.0.0.1
 * run baikalMeta instance: nohup bin/baikalMeta &
 * check the leader address: open http://xx.xx.xx.xx:8010/raft_stat on a web browser and get the leader address of "meta_raft"
 * run initialization scripts（all scripts are in src/tools/script):
