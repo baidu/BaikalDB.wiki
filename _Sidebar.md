@@ -13,6 +13,7 @@
 * [使用Prometheus监控BaikalDB指标](https://github.com/baidu/BaikalDB/wiki/Prometheus-for-BaikalDB) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 * [向量索引使用](https://github.com/baidu/BaikalDB/wiki/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E4%BD%BF%E7%94%A8)
+   - https://github.com/baidu/BaikalDB/wiki/float-array%E5%90%91%E9%87%8F%E5%88%97%E5%92%8C%E5%90%91%E9%87%8F%E5%87%BD%E6%95%B0
 * [TTL使用](https://github.com/baidu/BaikalDB/wiki/TTL-Usage)
 * [基于SST的备份恢复](https://github.com/baidu/BaikalDB/wiki/SST-Based-Backup-And-Restore)
 * [数据表的延迟删除与恢复](https://github.com/baidu/BaikalDB/wiki/Delayed-Delete)
