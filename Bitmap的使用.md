@@ -1,5 +1,4 @@
 
-本页面由刘涛于2022/03/17迁移自wiki BaikalDB空间
 
 ## 1.Bitmap是什么？
 baikaldb引入[Roaring Bitmap](https://github.com/RoaringBitmap/CRoaring/)来实现Bitmap类型，与hll一样用于大数据量的数据操作，只是Bitmap类型是精准的数据结构，可以精确的进行去重和用户行为分析。
