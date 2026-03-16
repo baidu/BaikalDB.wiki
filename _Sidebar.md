@@ -18,6 +18,10 @@
    - [Userid前缀过滤向量索引
 ](https://github.com/baidu/BaikalDB/wiki/Userid%E5%89%8D%E7%BC%80%E8%BF%87%E6%BB%A4%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95)
 * [TTL使用](https://github.com/baidu/BaikalDB/wiki/TTL-Usage)
+* [复杂类型]
+   - [HyperLogLog的使用]()
+   - [Bitmap的使用]()
+   - [TDigest近似百分位函数]()
 * [基于SST的备份恢复](https://github.com/baidu/BaikalDB/wiki/SST-Based-Backup-And-Restore)
 * [数据表的延迟删除与恢复](https://github.com/baidu/BaikalDB/wiki/Delayed-Delete)
 * [Region元信息管理](https://github.com/baidu/BaikalDB/wiki/Region-Metadata-Management)
