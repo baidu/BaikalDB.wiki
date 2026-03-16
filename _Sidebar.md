@@ -14,6 +14,7 @@
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
 * [向量索引使用](https://github.com/baidu/BaikalDB/wiki/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E4%BD%BF%E7%94%A8)
    - [float array向量列和向量函数](https://github.com/baidu/BaikalDB/wiki/float-array%E5%90%91%E9%87%8F%E5%88%97%E5%92%8C%E5%90%91%E9%87%8F%E5%87%BD%E6%95%B0)
+   - [更丰富的向量类型](https://github.com/baidu/BaikalDB/wiki/%E6%9B%B4%E4%B8%B0%E5%AF%8C%E7%9A%84%E5%90%91%E9%87%8F%E7%B1%BB%E5%9E%8B)
    - [Userid前缀过滤向量索引
 ](https://github.com/baidu/BaikalDB/wiki/Userid%E5%89%8D%E7%BC%80%E8%BF%87%E6%BB%A4%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95)
 * [TTL使用](https://github.com/baidu/BaikalDB/wiki/TTL-Usage)
