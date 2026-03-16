@@ -12,6 +12,7 @@
 * [使用Ansible部署BaikalDB集群](https://github.com/baidu/BaikalDB/wiki/Ansible-for-BaikalDB) 
 * [使用Prometheus监控BaikalDB指标](https://github.com/baidu/BaikalDB/wiki/Prometheus-for-BaikalDB) 
 * [索引选择规则](https://github.com/baidu/BaikalDB/wiki/Index-Selection)
+* [函数汇总](https://github.com/baidu/BaikalDB/wiki/%E5%87%BD%E6%95%B0%E6%B1%87%E6%80%BB)
 * [向量索引使用](https://github.com/baidu/BaikalDB/wiki/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E4%BD%BF%E7%94%A8)
    - [float array向量列和向量函数](https://github.com/baidu/BaikalDB/wiki/float-array%E5%90%91%E9%87%8F%E5%88%97%E5%92%8C%E5%90%91%E9%87%8F%E5%87%BD%E6%95%B0)
    - [更丰富的向量类型](https://github.com/baidu/BaikalDB/wiki/%E6%9B%B4%E4%B8%B0%E5%AF%8C%E7%9A%84%E5%90%91%E9%87%8F%E7%B1%BB%E5%9E%8B)
