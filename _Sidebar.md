@@ -19,7 +19,7 @@
 ](https://github.com/baidu/BaikalDB/wiki/Userid%E5%89%8D%E7%BC%80%E8%BF%87%E6%BB%A4%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95)
 * [TTL使用](https://github.com/baidu/BaikalDB/wiki/TTL-Usage)
 * [复杂类型]
-   - [HyperLogLog的使用]()
+   - [HyperLogLog的使用](https://github.com/baidu/BaikalDB/wiki/HyperLogLog%E7%9A%84%E4%BD%BF%E7%94%A8)
    - [Bitmap的使用](https://github.com/baidu/BaikalDB/wiki/Bitmap%E7%9A%84%E4%BD%BF%E7%94%A8)
    - [TDigest近似百分位函数]()
 * [基于SST的备份恢复](https://github.com/baidu/BaikalDB/wiki/SST-Based-Backup-And-Restore)
