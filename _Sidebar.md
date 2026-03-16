@@ -20,7 +20,7 @@
 * [TTL使用](https://github.com/baidu/BaikalDB/wiki/TTL-Usage)
 * [复杂类型]
    - [HyperLogLog的使用]()
-   - [Bitmap的使用]()
+   - [Bitmap的使用](https://github.com/baidu/BaikalDB/wiki/Bitmap%E7%9A%84%E4%BD%BF%E7%94%A8)
    - [TDigest近似百分位函数]()
 * [基于SST的备份恢复](https://github.com/baidu/BaikalDB/wiki/SST-Based-Backup-And-Restore)
 * [数据表的延迟删除与恢复](https://github.com/baidu/BaikalDB/wiki/Delayed-Delete)
