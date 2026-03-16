@@ -1,0 +1,30 @@
+# BaikalDB在rocksdb存数据编码
+
+## 一.元数据存储
+
+关键字symbol值clusterCLUSTER_IDENTIFY0x01logical_clusterLOCGICAL_CLUSTER_IDENTIFY0x01logical_keyLOGICAL_KEYlogical_roomphysical_clusterPHYSICAL_CLUSTER_IDENTIFY0x02instance_clusterINSTANCE_CLUSTER_INDETIFY0x03privilegePRIVILEGE_IDENTIFY0x03schemaSCHEMA_IDENTIFY0x02max_id_schemaMAX_ID_SCHEMA_IDENTIFY0x01namespace_schemaNAMESPACE_SCHEMA_IDENTIFY0x02database_schemaDATABASE_SCHEMA_IDENTIFY0x03table_schemaTABLE_SCHEMA_IDENTIFY0x04region_schemaREGION_SCHEMA_IDENTIFY0x05maxMAX_IDENTIFY0xff
+
+要存的数据描述keyvaluemax_table_id: int64_t集群当前最大表id，单调递增，每建一个max_table_id+1SCHEMA_IDENTIFY+MAX_ID_SCHEMA_IDENTIFY+MAX_TABLE_ID_KEY=（0x020x01max_table_id)max_table_id_value.append((char*)&max_table_id, sizeof(int64_t))max_region_id: int64_t集群当前最大region id，单调递增，新建表或region分裂时会分配region id，此时max_region_id+1SCHEMA_IDENTIFY+MAX_ID_SCHEMA_IDENTIFY+MAX_REGION_ID_KEY= （0x020x01max_region_id）max_region_id_value.append((char*)&max_region_id,sizeof(int64_t))schema_info: pb::SchemaInfo每个表的schema信息SCHEMA_IDENTIFY+TABLE_SCHEMA_IDENTIFY+table_id= (0x020x04table_id)序列化的pb::SchemaInfo结构max_database_id: int64_t集群当前最大数据库id，单调递增，每建一个db，max_database_id+1SCHEMA_IDENTIFY+MAX_ID_SCHEMA_IDENTIFY+
+MAX_DATABASE_ID_KEY= （0x020x01max_database_id）
+max_database_id_value.append((char*)&max_database_id, sizeof(int64_t))database_info: pb::DataBaseInfo数据库信息SCHEMA_IDENTIFY+DATABASE_SCHEMA_IDENTIFY=（0x020x02database_id）序列化的pb::DataBaseInfo结构其他信息：namespace、privilege、user、instance、physical、logical类似
+
+1.对于表的schema信息，我们进行[rename_table、add_field、drop_field、rename_field、modify_field、update_split_lines、update_byte_size、update_dists]时会将schema的version+1重新写RocksDB。
+
+2.对于region信息，有两重改变：由于region会进行分裂或合并而引发的change，这种改变用region的version+1标识，同时region在一个raft group内，raft的membership changes(add/del peer)，这种改变region的conf_version+1标识。使用region信息的时候需要比较version和conf_version确保region信息是最新的。
+
+## 二、数据存储
+
+数据存储在baikalStore的rocksdb，key-value存储方式如下所述：
+
+key的前缀 region_id + index_id
+
+类型keyvalue主键索引region_id+index_id(table_id)+主键字段除主键外所有字段唯一索引region_id+index_id+索引字段主键字段非唯一索引region_id+index_id+索引字段+主键字段空
+
+MutTableKey::append_index函数在编码主键时会清除record的主键字段，这样主键索引存的数据key+value=record
+
+INSERT INTO user （id, name, age）VALUES (32, "baikaldb", 2);
+
+假设region_id=13
+
+类型index_idkeyvalue主键索引113,1,32"baikaldb", 2唯一索引213,2,"baikaldb"32非唯一索引313,3,2,32''
+

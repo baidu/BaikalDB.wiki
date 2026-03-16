@@ -1,0 +1,26 @@
+# 事务单dml就复制给follower执行
+
+### 目的
+
+当前代码事务主从复制流程为，先在leader执行，并将指令缓存在leadr，待prepare时打包通过raft主从复制。因为leader已经在raft外部执行完成，on_apply时leader不再执行，然而follower从begin到prepare所有指令全部在on_apply中执行，根据raft语义，on_apply为串行执行，所以导致follower执行缓慢效率低。
+
+修改目的：leader执行一条指令后立即通过raft复制给follower，follower不再打包等待，提高并发度。
+
+重启解决方案：baikalstore收到begin指令后记录raft index到rocksdb，如果发生重启则从该index回放全部raft log，事务自己过滤所需的log再次执行。
+
+![图片](resources/事务单dml就复制给follower执行_image_001.png)
+
+### 指令简写
+
+简写全称BbeginDdml指令PprepareRrollbackCcommit
+
+### 异常case解决方案
+
+方案编号方案一方案二复制解决方案leader：加锁 → 执行 → raft复制 → on_apply(do nothing)follower: on_apply → 不加锁 → 执行leader：加锁 → 执行 → raft复制 → on_apply(do nothing)follower: on_apply → 加锁 → 执行重启解决方案重放raft logrollback + follow_up(此种方式也需要重放日志，否则实现困难)重放raft logcase1leader重启leader重放raft log，不影响followerbaikaldb再次发送指令,返回follow_up,重发所有事务指令，follower再次收到begin将旧事务rollbackleader重放raft log加锁执行case2follower重启follower重放raft log，不加锁执行重放raft log(同左) or 从leader获取该事务所有指令(实现较困难)follower重放raft log加锁执行case3leader → followeron_leader_stop中，事务先rollback，再重放raft log不加锁执行on_leader_stop中，事务先rollback，等待新leader follow_up重做事务。如果此时新leader已经执行完重做事务，该follower需要从leader获取事务指令（同case2）leader和follower都会加锁，所以无须执行其他特殊操作case4follower → leader(case3、4会同时发生)on_leader_start中事务先rollback，再重放raft log加锁执行on_leader_start中事务先rollback，baikaldb再次访问，返回follow_up，等待所有指令重发leader和follower都会加锁，所以无须执行其他特殊操作
+case5leader重启并且转为follower(case1 + case3)重放raft log不加锁执行同case2follower重放raft log加锁执行case6add peersnapshaot_load + case2解决方案snapshaot_load + case2解决方案snapshaot_load + case2解决方案case7幂等性因为重启恢复会重放raft log，遇到相同seq_id直接跳过即可遇到相同seq_id,rollback + follow_up重做事务因为重启恢复会重放raft log，遇到相同seq_id直接跳过即可case8region分裂需要获取事务相关的所有raft log，发送到新region执行
+需要获取事务相关的所有raft log，发送到新region执行
+
+### 总结
+
+目前倾向方案二 + 重放raft log方案，对当前流程改动小，实现较简单
+
