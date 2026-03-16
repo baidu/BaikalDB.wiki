@@ -51,9 +51,6 @@
 ## Information
 * [Change Log](https://github.com/baidu/BaikalDB/wiki/Change-Log)
 
-## Migration Guide
-* [BaikalStore 升级](https://github.com/baidu/BaikalDB/wiki/Upgrade-BaikalStore)
-
 
 
 
