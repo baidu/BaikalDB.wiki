@@ -34,8 +34,6 @@
 * [使用说明](https://github.com/baidu/BaikalDB/wiki/baikal-cleint-usage)
 
 ## Design Documment
-* [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
-* [列式存储引擎](https://github.com/baidu/BaikalDB/wiki/Column-Store)
 * [sql闪回](https://github.com/baidu/BaikalDB/wiki/sql%E9%97%AA%E5%9B%9E)
 * 研发设计
   * [batch_rpc访问store](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/batch_rpc%E8%AE%BF%E9%97%AEstore)
@@ -90,6 +88,7 @@
     * [事务单dml复制给follower执行](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/%E4%BA%8B%E5%8A%A1%E5%8D%95dml%E5%B0%B1%E5%A4%8D%E5%88%B6%E7%BB%99follower%E6%89%A7%E8%A1%8C)
     * [事务非事务混用问题](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/%E4%BA%8B%E5%8A%A1%E9%9D%9E%E4%BA%8B%E5%8A%A1%E6%B7%B7%E7%94%A8%E9%97%AE%E9%A2%98)
   * 列存引擎
+    * [rocksdb列式存储CStore](https://github.com/baidu/BaikalDB/wiki/Column-Store)
     * [BaikalDB列存引擎概要设计](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1)
     * [BaikalDB列存引擎详细设计](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1)
     * [列存读流程详细设计](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/%E5%88%97%E5%AD%98%E8%AF%BB%E6%B5%81%E7%A8%8B%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1)
