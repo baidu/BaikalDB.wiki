@@ -4,7 +4,7 @@
 
 本地compaction是计算密集型操作包含大量的合并排序操作，会占用大量cpu，与此同时也会对磁盘进行读写， 因此也会占用磁盘io。当compaction的操作时间较长， 数据量较大时会出现读写延迟上涨，因此我们新增一个专用compaction集群，将本地compaction的计算操作offload到compaction集群，减少对读写的影响。
 
-![图片](./resources/Remote_Compactin_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/resources/Remote_Compactin_image_001.png)
 
 # 整体流程
 
@@ -122,7 +122,7 @@ private:
 
 L0数量和compaction bytes的关系
 
-![图片](resources/Remote_Compactin详设_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/resources/Remote_Compactin%E8%AF%A6%E8%AE%BE_image_002.png)
 
 所有input的文件大小
 
@@ -130,7 +130,7 @@ L0 input文件个数占比11.52%232.84%30.49%47.80%555.04%60.81%70.30%80.20%90.1
 
 compaction bytes和 compaction 时间的关系，时间单位为us, 基本 compaction bytes/ compaction time  =10 - 100 倍之间
 
-![图片](resources/Remote_Compactin详设_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/resources/Remote_Compactin%E8%AF%A6%E8%AE%BE_image_003.png)
 
 结论：触发remote compaction的条件为L0文件数 > 5
 
