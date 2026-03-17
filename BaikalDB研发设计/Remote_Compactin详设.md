@@ -4,7 +4,7 @@
 
 本地compaction是计算密集型操作包含大量的合并排序操作，会占用大量cpu，与此同时也会对磁盘进行读写， 因此也会占用磁盘io。当compaction的操作时间较长， 数据量较大时会出现读写延迟上涨，因此我们新增一个专用compaction集群，将本地compaction的计算操作offload到compaction集群，减少对读写的影响。
 
-![图片](./resources/Remote_Compactin详设_image_001.png)
+![图片](./resources/Remote_Compactin%E8%AF%A6%E8%AE%BE_image_001.png)
 
 # 整体流程
 
