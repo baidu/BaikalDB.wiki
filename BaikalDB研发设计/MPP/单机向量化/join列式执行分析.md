@@ -40,7 +40,7 @@ db cpu/io executor并发(*arrow::internal::GetCpuThreadPool()*) + db arrow sourc
 
 方案1：baikaldb侧拆join分开执行，有几个join就执行触发执行几次acero
 
-![图片](resources/join列式执行分析_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/%E5%8D%95%E6%9C%BA%E5%90%91%E9%87%8F%E5%8C%96/resources/join%E5%88%97%E5%BC%8F%E6%89%A7%E8%A1%8C%E5%88%86%E6%9E%90_image_001.png)
 
 方案2：自定义arrow acero node，想办法获取中间结果（可行性？)
 
@@ -66,7 +66,7 @@ index join和非index join的选择逻辑：
 
    - 2、一个region数据返回后，吐该region对应的recordBatch（需要注意处理region split/merge）
 
-![图片](resources/join列式执行分析_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/%E5%8D%95%E6%9C%BA%E5%90%91%E9%87%8F%E5%8C%96/resources/join%E5%88%97%E5%BC%8F%E6%89%A7%E8%A1%8C%E5%88%86%E6%9E%90_image_002.png)
 
 select a.key,b.key from a left outer join b on a.key = b.key
 
@@ -74,11 +74,11 @@ select a.key,b.key from a left outer join b on a.key = b.key
 
 由于不需要获取中间join结果，直接整体一套acero执行即可。所有selectManagerNode可以并行查表数据。
 
-![图片](resources/join列式执行分析_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/%E5%8D%95%E6%9C%BA%E5%90%91%E9%87%8F%E5%8C%96/resources/join%E5%88%97%E5%BC%8F%E6%89%A7%E8%A1%8C%E5%88%86%E6%9E%90_image_003.png)
 
 # 三、index join和非index join混合
 
-![图片](resources/join列式执行分析_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/%E5%8D%95%E6%9C%BA%E5%90%91%E9%87%8F%E5%8C%96/resources/join%E5%88%97%E5%BC%8F%E6%89%A7%E8%A1%8C%E5%88%86%E6%9E%90_image_004.png)
 
 业务场景：
 

@@ -14,7 +14,7 @@ jingyi之前统计了每天2次pvlost，一次是unitinfo并发太高导致的�
 
 !图片
 
-![图片](resources/pk_prefix_load_balance_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/region%E8%B0%83%E5%BA%A6%E7%9B%B8%E5%85%B3/resources/pk_prefix_load_balance_image_001.png)
 
 # 二、方案设计：
 

@@ -20,19 +20,19 @@ case 1:
 
 没有复制给follower时，当前这条DML语句已经执行，占着锁，必须rollback，但此时不走raft也没问题，因为follower没有这条dml日志，本地rollback即可；
 
-![图片](resources/分布式事务与raft的false_negative_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E4%B8%8Eraft%E7%9A%84false_negative_image_001.png)
 
 case 2:
 
 成功复制给follower时，这时候rollback必须通过新leader提交raft执行。
 
-![图片](resources/分布式事务与raft的false_negative_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E4%B8%8Eraft%E7%9A%84false_negative_image_002.png)
 
 之前的处理方式是在Closure::Run()回滚当前DNL语句+baikaldb无限重试确保rollback成功(baikaldb挂掉怎么办)，这样就涵盖了case1和case2。
 
 如果不等secondary regions确保rollback，只在Closure::Run()回滚当前DML语句（第一条DML要保留BEGIN，确保事务存在，即使baikaldb挂掉也能保证之后primary region 能走clear流程），那么会遇到两种情况:
 
-![图片](resources/分布式事务与raft的false_negative_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E4%B8%8Eraft%E7%9A%84false_negative_image_003.png)
 
 ①：发生leader切换，然后该node又重新被选为leader，这时候事务t2开始执行，D2和D1涉及相同的key，因为D1已经在Closure::Run()回滚，所以D2执行成功，提交raft log，在follower上，由于D1还在，导致D2加锁失败，最终执行失败导致leader与follower不一致，t1通过反查primary region发现事务已回滚然后执行R1这样无法避免数据不一致。这里也说明t1执行Closure::Run()回滚后不能直接重试，不然可能其他事务先执行。
 
@@ -72,7 +72,7 @@ WARNING: 12-12 19:35:34:190: baikalStore * 14704 [region.cpp:455][exec_in_txn_qu
 
 初步方案：on_leader_start时不管是①还是②都回放最新的一条log entry，保证raft-group状态一致。相当于当前语句是执行成功的，baikaldb重试如果执行成功(通过幂等性)，一切正常；baikaldb重试失败后会标记该语句为失败，后续的dml请求会带上need_rollback_seq，回滚这条语句。
 
-![图片](resources/分布式事务与raft的false_negative_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E4%B8%8Eraft%E7%9A%84false_negative_image_004.png)
 
 ### 新方案
 
@@ -88,7 +88,7 @@ WARNING: 12-12 19:35:34:190: baikalStore * 14704 [region.cpp:455][exec_in_txn_qu
 
 1.primary region不光要保证commit/rollback必须成功，第一次写也要保证成功，不然可能出现无法反查primary region的情况
 
-![图片](resources/分布式事务与raft的false_negative_image_005.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E4%B8%8Eraft%E7%9A%84false_negative_image_005.png)
 
 primary因为第一条就执行失败，store没有txn，之后发送rollback发现没有txn直接返成功了，目前先确保primary region第一条写入，在发送其他region，之后考虑都带上begin命令，没有txn也提交一条raft log。
 

@@ -128,7 +128,7 @@ if ((_applied_index - max_applied_index(最大follower的apply_index)) * average
 
    -  
 
-![图片](resources/支持高并发split_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/split_merge/resources/%E6%94%AF%E6%8C%81%E9%AB%98%E5%B9%B6%E5%8F%91split_image_001.png)
 
    - 思想：
 
@@ -160,7 +160,7 @@ TODO MARK:
 
 baikalStore分裂发logEntry给新region，或者baikaldb给store发req，遇到NOT_LEADER会重试，但是存在false negtive问题，后续需要加幂等。
 
-![图片](resources/支持高并发split_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/split_merge/resources/%E6%94%AF%E6%8C%81%E9%AB%98%E5%B9%B6%E5%8F%91split_image_002.png)
 
 ## 4、TTL表的split Key选择bug
 

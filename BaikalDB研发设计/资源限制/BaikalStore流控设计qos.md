@@ -14,7 +14,7 @@
 
 ### 算法过程
 
-![图片](resources/BaikalStore流控设计qos_image_001.jpg)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/BaikalStore%E6%B5%81%E6%8E%A7%E8%AE%BE%E8%AE%A1qos_image_001.jpg)
 
 ## 令牌桶思想用于baikalStore流控
 
@@ -56,7 +56,7 @@ c、禁止抢占其他sql令牌桶，保证为正常sql提供稳定服务
 
 8、长时间未访问的sql，回收令牌桶，将令牌还回公共令牌桶
 
-![图片](resources/BaikalStore流控设计qos_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/BaikalStore%E6%B5%81%E6%8E%A7%E8%AE%BE%E8%AE%A1qos_image_002.png)
 
 ### 其他策略
 

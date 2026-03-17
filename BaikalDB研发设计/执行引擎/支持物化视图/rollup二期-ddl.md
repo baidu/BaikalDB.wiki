@@ -66,7 +66,7 @@ message IndexInfo {
 
 - 加列限制
 
-![图片](resources/rollup二期-ddl_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E6%89%A7%E8%A1%8C%E5%BC%95%E6%93%8E/%E6%94%AF%E6%8C%81%E7%89%A9%E5%8C%96%E8%A7%86%E5%9B%BE/resources/rollup%E4%BA%8C%E6%9C%9F-ddl_image_001.png)
 
 # 删除唯一列/指标列
 

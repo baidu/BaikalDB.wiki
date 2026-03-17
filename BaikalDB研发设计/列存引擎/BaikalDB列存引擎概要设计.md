@@ -20,7 +20,7 @@
 
 # 4 整体架构
 
-![图片](resources/BaikalDB列存引擎概要设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_001.png)
 
 跳转参考Doris和OLAP
 
@@ -58,9 +58,9 @@ CREATE TABLE `DailyUserStats` (
 )
 ```
 
-![图片](resources/BaikalDB列存引擎概要设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_002.png)
 
-![图片](resources/BaikalDB列存引擎概要设计_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_003.png)
 
 **行式存储和列式存储Schema差异：**
 
@@ -74,7 +74,7 @@ CREATE TABLE `DailyUserStats` (
 
 ## **6.1 Parquet文件格式回顾**
 
-![图片](resources/BaikalDB列存引擎概要设计_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_004.png)
 
 **Row Group**
 
@@ -94,7 +94,7 @@ CREATE TABLE `DailyUserStats` (
 
 ## 6.2 Doris前缀索引
 
-![图片](resources/BaikalDB列存引擎概要设计_image_005.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_005.png)
 
 - 前缀索引是一种稀疏索引。数据刷写过程中，每写入一定的数据行（默认为 1024 行）就会生成一条前缀索引项。
 
@@ -126,7 +126,7 @@ CREATE TABLE `DailyUserStats` (
 
 ## 8.1 minor compaction
 
-![图片](resources/BaikalDB列存引擎概要设计_image_006.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_006.png)
 
 - Delta层累计一定时长（分钟级，和rollup产出间隔相当）和cumulatives层最新的小文件合并，如果没有合适的小文件或cumulatives层为空则flush成新的cumulatives文件
 
@@ -146,7 +146,7 @@ select UserId,Date,Type,__sign__,SUM(PageViews),SUM(Clicks),SUM(Pay) form xxxx o
 
 ## 8.2 major compaction
 
-![图片](resources/BaikalDB列存引擎概要设计_image_007.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_007.png)
 
 - cumulatives层累计一定大小（TiFlash阈值是Base层的10%）则和Base层有交集的文件进行合并
 
@@ -158,7 +158,7 @@ select UserId,Date,Type,__sign__,SUM(PageViews),SUM(Clicks),SUM(Pay) form xxxx o
 
    - acero sorted merge node当前只支持单列有序数据集进行merge
 
-![图片](resources/BaikalDB列存引擎概要设计_image_008.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_008.png)
 
    - 也没有类似FullMerge/PartialMerge的功能
 
@@ -211,7 +211,7 @@ rocksdb、clickhouse等比较复杂的系统compaction都有比较复杂的打�
 
 ## 9.1 索引过滤
 
-![图片](resources/BaikalDB列存引擎概要设计_image_009.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_009.png)
 
 - 使用baikaldb索引选择结果中的IndexRange匹配map中的key，从而索引到具体的行组号和行号
 
@@ -221,7 +221,7 @@ rocksdb、clickhouse等比较复杂的系统compaction都有比较复杂的打�
 
 > apache arrow现在还不支持page粒度的过滤，这块实现可以抄Doris读取parquet的代码arrow中有试验类型的page过滤功能，没有对外抽象的接口，没有具体研究怎么用
 
-![图片](resources/BaikalDB列存引擎概要设计_image_010.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_010.png)
 
 ## 9.2 UNIQUE模型
 
@@ -229,7 +229,7 @@ rocksdb、clickhouse等比较复杂的系统compaction都有比较复杂的打�
 
 > 如对实时性要求不高，读取可以不考虑Delta层
 
-![图片](resources/BaikalDB列存引擎概要设计_image_011.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_011.png)
 
 - 使用前缀索引选出需要查询的文件
 
@@ -253,7 +253,7 @@ select v from table where k2 = 1;
 
 - 针对少量PUT、DELETE的修数据场景，可以加__**keytype__ not in (0,1)的条件过滤掉，等compaction完成后才可见，折中方案，合理的妥协**
 
-![图片](resources/BaikalDB列存引擎概要设计_image_012.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_012.png)
 
 # 10 其他流程
 
@@ -275,9 +275,9 @@ select v from table where k2 = 1;
 
 # 其他存储引擎架构
 
-![图片](resources/BaikalDB列存引擎概要设计_image_013.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_013.png)
 
-![图片](resources/BaikalDB列存引擎概要设计_image_014.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_014.png)
 
-![图片](resources/BaikalDB列存引擎概要设计_image_015.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_015.png)
 

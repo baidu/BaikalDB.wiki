@@ -2,7 +2,7 @@
 
 # store心跳优化
 
-![图片](resources/meta心跳优化_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/resources/meta%E5%BF%83%E8%B7%B3%E4%BC%98%E5%8C%96_image_001.png)
 
 核心思想，减少上报量，正常region多周期后上报（load balance），只上报异常region和异常peers_status
 
@@ -54,7 +54,7 @@
 
 # console心跳优化
 
-![图片](resources/meta心跳优化_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/resources/meta%E5%BF%83%E8%B7%B3%E4%BC%98%E5%8C%96_image_002.png)
 
 - 优化引用传递
 

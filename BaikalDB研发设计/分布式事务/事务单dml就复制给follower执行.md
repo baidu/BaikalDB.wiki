@@ -8,7 +8,7 @@
 
 重启解决方案：baikalstore收到begin指令后记录raft index到rocksdb，如果发生重启则从该index回放全部raft log，事务自己过滤所需的log再次执行。
 
-![图片](resources/事务单dml就复制给follower执行_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/%E4%BA%8B%E5%8A%A1%E5%8D%95dml%E5%B0%B1%E5%A4%8D%E5%88%B6%E7%BB%99follower%E6%89%A7%E8%A1%8C_image_001.png)
 
 ### 指令简写
 

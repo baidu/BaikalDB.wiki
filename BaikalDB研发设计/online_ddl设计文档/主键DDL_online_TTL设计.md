@@ -30,7 +30,7 @@ BaikalDB目前不支持修改主键，不支持非TTL表在线转TTL表
 
 baikalDB底层数据最终会映射成KV，TTL Timestamp在value前，定期扫描数据获取Timestamp将过期数据删除
 
-![图片](resources/主键DDL_online_TTL设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E4%B8%BB%E9%94%AEDDL_online_TTL%E8%AE%BE%E8%AE%A1_image_001.png)
 
 ### 方案
 
@@ -41,7 +41,7 @@ baikalDB底层数据最终会映射成KV，TTL Timestamp在value前，定期扫�
 
 4、等存量数据全部变成magic前缀时：a、可以保留该编码，维护两种ttl编码；b、通过扫描线程再刷回原来ttl编码；c、ttl表较少，可以刷成magic前缀格式，只保留一种ttl编码
 
-![图片](resources/主键DDL_online_TTL设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E4%B8%BB%E9%94%AEDDL_online_TTL%E8%AE%BE%E8%AE%A1_image_002.png)
 
 ### 优缺点
 

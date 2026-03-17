@@ -4,19 +4,19 @@
 
 BaikalDB生成执行计划树，将一部分执行算子下推到BaikalStore执行，BaikalStore通过RAFT将执行计划从LEADER复制到FOLLOWER。从图中可以看出BaikalStore主从节点都执行了同样的计算量。
 
-![图片](resources/BaikalDB计算存储分离设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/store%E5%86%85%E9%83%A8%E8%AE%BE%E8%AE%A1/resources/BaikalDB%E8%AE%A1%E7%AE%97%E5%AD%98%E5%82%A8%E5%88%86%E7%A6%BB%E8%AE%BE%E8%AE%A1_image_001.png)
 
 ### 计算存储分离架构
 
 BaikalStore由LEADER进行切词、scan、key value序列化和反序列化等计算操作，将计算结果通过RAFT以KV形式复制到FOLLOWER。
 
-![图片](resources/BaikalDB计算存储分离设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/store%E5%86%85%E9%83%A8%E8%AE%BE%E8%AE%A1/resources/BaikalDB%E8%AE%A1%E7%AE%97%E5%AD%98%E5%82%A8%E5%88%86%E7%A6%BB%E8%AE%BE%E8%AE%A1_image_002.png)
 
 ### 存储复制流程
 
 Leader节点处理执行计划 => 对需要修改的行进行加锁get_lock_row => 将delete_row/insert_row/update_row修改请求打包成KV数据 => 通过Raft主从复制
 
-![图片](resources/BaikalDB计算存储分离设计_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/store%E5%86%85%E9%83%A8%E8%AE%BE%E8%AE%A1/resources/BaikalDB%E8%AE%A1%E7%AE%97%E5%AD%98%E5%82%A8%E5%88%86%E7%A6%BB%E8%AE%BE%E8%AE%A1_image_003.png)
 
 ### 复制流程优化
 
@@ -34,7 +34,7 @@ Leader节点处理执行计划 => 对需要修改的行进行加锁get_lock_row 
 
 存储计算分离之后，raft只作为存储数据的复制，不涉及到计算，并且leader上处理加锁，可以将每条语句所修改的数据打包成一条raft log，并且不用先在leader上执行。
 
-![图片](resources/BaikalDB计算存储分离设计_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/store%E5%86%85%E9%83%A8%E8%AE%BE%E8%AE%A1/resources/BaikalDB%E8%AE%A1%E7%AE%97%E5%AD%98%E5%82%A8%E5%88%86%E7%A6%BB%E8%AE%BE%E8%AE%A1_image_004.png)
 
 实际执行时，Begin指令不必单独发送，和第一条DML指令一起打包处理即可。
 

@@ -2,7 +2,7 @@
 
 ## faiss向量索引分类：IVF/PQ/FS
 
-![图片](resources/BaikalDB支持需要train的faiss向量类型_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/BaikalDB%E6%94%AF%E6%8C%81%E9%9C%80%E8%A6%81train%E7%9A%84faiss%E5%90%91%E9%87%8F%E7%B1%BB%E5%9E%8B_image_001.png)
 
 
 faiss索引类型：
@@ -88,14 +88,14 @@ IVF、PQ、PQFS、xxx(RFlat)，及其各种结合，对BaikalDB而言都一样�
 
 **写流程：**
 
-![图片](resources/BaikalDB支持需要train的faiss向量类型_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/BaikalDB%E6%94%AF%E6%8C%81%E9%9C%80%E8%A6%81train%E7%9A%84faiss%E5%90%91%E9%87%8F%E7%B1%BB%E5%9E%8B_image_002.png)
 
 
 为避免FirstTrain过程中攒太多的vector在Flat中，可以slowdown insert。（类似分裂）
 
 **读流程：**
 
-![图片](resources/BaikalDB支持需要train的faiss向量类型_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/BaikalDB%E6%94%AF%E6%8C%81%E9%9C%80%E8%A6%81train%E7%9A%84faiss%E5%90%91%E9%87%8F%E7%B1%BB%E5%9E%8B_image_003.png)
 
 
 和现有流程一致。

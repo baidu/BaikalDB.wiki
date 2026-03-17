@@ -12,7 +12,7 @@
 
 1. UML流程图
 
-![图片](resources/无数据region_merge_设计文档_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/split_merge/resources/%E6%97%A0%E6%95%B0%E6%8D%AEregion_merge_%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3_image_001.png)
 
 2. 流程释义
 
@@ -25,5 +25,5 @@
 
 3. 无数据region状态变化
 
-![图片](resources/无数据region_merge_设计文档_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/split_merge/resources/%E6%97%A0%E6%95%B0%E6%8D%AEregion_merge_%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3_image_002.png)
 

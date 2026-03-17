@@ -44,7 +44,7 @@ CREATE TABLE `test` (
 
 doris中展示rollup的例子: 这个先不做，本期实现show create table
 
-![图片](resources/rollup一期-dml_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E6%89%A7%E8%A1%8C%E5%BC%95%E6%93%8E/%E6%94%AF%E6%8C%81%E7%89%A9%E5%8C%96%E8%A7%86%E5%9B%BE/resources/rollup%E4%B8%80%E6%9C%9F-dml_image_001.png)
 
 # 详细设计
 

@@ -60,7 +60,7 @@ none：索引失效
 
 ### 详细流程图
 
-![图片](resources/online_ddl设计文档_image_001.jpg)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/resources/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3_image_001.jpg)
 
 **
 **

@@ -144,7 +144,7 @@ on_snapshot_load，load_instance_snapshot：meta load snapshot，ingest sst，�
 
 **3、****select_instance_min策略：**
 
-![图片](resources/按照网段load_balance_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/region%E8%B0%83%E5%BA%A6%E7%9B%B8%E5%85%B3/resources/%E6%8C%89%E7%85%A7%E7%BD%91%E6%AE%B5load_balance_image_001.png)
 
 ** **
 
@@ -199,7 +199,7 @@ on_snapshot_load，load_instance_snapshot：meta load snapshot，ingest sst，�
 
 没开启peer_balance_by_network_segment，走之前的选择逻辑，如下图左所示。
 
-![图片](resources/按照网段load_balance_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/region%E8%B0%83%E5%BA%A6%E7%9B%B8%E5%85%B3/resources/%E6%8C%89%E7%85%A7%E7%BD%91%E6%AE%B5load_balance_image_002.png)
 
 > 📎 附件: 1
 

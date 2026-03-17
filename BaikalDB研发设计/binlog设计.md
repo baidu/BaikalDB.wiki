@@ -12,7 +12,7 @@ tafdb模仿的tidb设计：
 
 
 
-![图片](resources/binlog设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/resources/binlog%E8%AE%BE%E8%AE%A1_image_001.png)
 
 包含 Pump 和 Drainer 两个组件，Pump用来存储是个集群，Drainer用来处理，是个单点。不同的Drainer实现不同的计算功能。
 
@@ -50,7 +50,7 @@ BaikalDB无法直接复用该设计：
 
 7. baikalDB在事务prepare时把数据binlog数据发送给baikalBinlog模块，commit时再发commit指令。与普通数据存储构成两阶段提交。
 
-![图片](resources/binlog设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/resources/binlog%E8%AE%BE%E8%AE%A1_image_002.png)
 
 **BaikalDB设计方案**
 

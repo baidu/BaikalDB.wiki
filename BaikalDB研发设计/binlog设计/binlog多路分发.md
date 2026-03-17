@@ -4,7 +4,7 @@
 
 1. 单binlog多partition情况下，一个事务包含多个userid，分发到binlog的多个partition
 
-![图片](resources/binlog多路分发_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E5%A4%9A%E8%B7%AF%E5%88%86%E5%8F%91_image_001.png)
 
 表t1的binlog根据userid进行分区，u1，u3属于分区P0，u2，u4属于分区P1，commit时：
 
@@ -14,7 +14,7 @@
 
 2. 单table可以link多个binlog，每个binlog可以有自己的parition公式，这种表需要复制给多个binlog
 
-![图片](resources/binlog多路分发_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E5%A4%9A%E8%B7%AF%E5%88%86%E5%8F%91_image_002.png)
 
 表t1分表link了分区binlog1，普通binlog2，u1，u3属于分区P0，u2，u4属于分区P1，commit时：
 
@@ -26,7 +26,7 @@
 
 3. repl表特殊处理，凡是分发和复制的场景，第一条是repl表的，都需要复制到不同的binlog或者不同的partition
 
-![图片](resources/binlog多路分发_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E5%A4%9A%E8%B7%AF%E5%88%86%E5%8F%91_image_003.png)
 
 4. 同一个事务拆分到不同binlog的prewrite tso不一样，binlog-cf fifo全局按照tso有序
 
@@ -34,7 +34,7 @@
 
 ### 二、实现
 
-![图片](resources/binlog多路分发_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E5%A4%9A%E8%B7%AF%E5%88%86%E5%8F%91_image_004.png)
 
 get_tso：count为partationlog个数
 

@@ -345,6 +345,6 @@ select * from tvec where userid = 630152 and match (vec) against ('0.864052,0.50
 
    - export OMP_NUM_THREADS=1，可以关闭openmp多线程处理；
 
-![图片](resources/向量索引支持User前过滤_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81User%E5%89%8D%E8%BF%87%E6%BB%A4_image_001.png)
 
    - [https://stackoverflow.com/questions/29268258/how-to-avoid-bad-performance-when-calling-a-library-that-uses-openmp](https://stackoverflow.com/questions/29268258/how-to-avoid-bad-performance-when-calling-a-library-that-uses-openmp)

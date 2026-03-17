@@ -50,7 +50,7 @@ assignment_list分别按照where_condition_for_col_name的条件进行更新
 
 复用索引ddl流程：
 
-![图片](resources/column_DDL设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/column_DDL%E8%AE%BE%E8%AE%A1_image_001.png)
 
 步骤：
 
@@ -68,7 +68,7 @@ show ddlwork table_name region; // 查看ddl region执行情况
 
 show ddlwork table_name column; // 查询ddl整体进度
 
-![图片](resources/column_DDL设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/column_DDL%E8%AE%BE%E8%AE%A1_image_002.png)
 
-![图片](resources/column_DDL设计_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/column_DDL%E8%AE%BE%E8%AE%A1_image_003.png)
 

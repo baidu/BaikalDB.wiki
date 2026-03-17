@@ -48,11 +48,11 @@
 
    - 在单机复杂的CBO基础上，增加了Mpp类型
 
-![图片](resources/自适应MPP_and_batchrpc改造_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/resources/%E8%87%AA%E9%80%82%E5%BA%94MPP_and_batchrpc%E6%94%B9%E9%80%A0_image_001.png)
 
-![图片](resources/自适应MPP_and_batchrpc改造_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/resources/%E8%87%AA%E9%80%82%E5%BA%94MPP_and_batchrpc%E6%94%B9%E9%80%A0_image_002.png)
 
-![图片](resources/自适应MPP_and_batchrpc改造_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/resources/%E8%87%AA%E9%80%82%E5%BA%94MPP_and_batchrpc%E6%94%B9%E9%80%A0_image_003.png)
 
 doris默认都走mpp
 
@@ -160,7 +160,7 @@ MPP带来的额外开销
 
 现在MPP还是以region为粒度访问，Baikaldb支持BatchRpc后，同一台store上的多个region，公用同一个ExchangeSender向上游发送数据。
 
-![图片](resources/自适应MPP_and_batchrpc改造_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/resources/%E8%87%AA%E9%80%82%E5%BA%94MPP_and_batchrpc%E6%94%B9%E9%80%A0_image_004.png)
 
 1、不涉及db fragment ES逻辑
 
@@ -212,7 +212,7 @@ B、一次acero执行
 
       - 
 
-![图片](resources/自适应MPP_and_batchrpc改造_image_005.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/MPP/resources/%E8%87%AA%E9%80%82%E5%BA%94MPP_and_batchrpc%E6%94%B9%E9%80%A0_image_005.png)
 
    - seqid分批发送
 

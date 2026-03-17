@@ -37,5 +37,5 @@ select userid from (select userid from testa union all select userid from testb)
 
 2.在执行PhysicalPlanner物理计划分析中增加一个UnionManagerNode，将select作为UnionManagerNode的孩子，整个物理执行计划树：
 
-![图片](resources/union语句概要设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%AD%90%E6%9F%A5%E8%AF%A2%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/union%E8%AF%AD%E5%8F%A5%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1_image_001.png)
 

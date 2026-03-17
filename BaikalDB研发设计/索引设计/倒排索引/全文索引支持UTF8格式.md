@@ -16,7 +16,7 @@
 
 - UTF8编码方式:
 
-![图片](resources/全文索引支持UTF8格式_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E7%B4%A2%E5%BC%95%E8%AE%BE%E8%AE%A1/%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95/resources/%E5%85%A8%E6%96%87%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81UTF8%E6%A0%BC%E5%BC%8F_image_001.png)
 
    - 在ASCII码的范围，用一个Byte表示。
 
@@ -94,13 +94,13 @@
 
    - UTF8处理时是否也可以这样，当某一个Byte符合N字节UTF8编码时，直接将该Byte与后续的N个Byte组成一个UTF8字符，不对格式进行验证？***// 保持与GBK版本一致***
 
-![图片](resources/全文索引支持UTF8格式_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E7%B4%A2%E5%BC%95%E8%AE%BE%E8%AE%A1/%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95/resources/%E5%85%A8%E6%96%87%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81UTF8%E6%A0%BC%E5%BC%8F_image_002.png)
 
 - S_BIGRAMS双字切词时，不忽略标点符号，是否符合预期？如下函数，只对双字形成的标点符号进行过滤，对正常的单字ASCII码标点符号不会过滤。***// 保持与GBK版本一致***
 
    - 测试,使用 => 测试|试,|,使|使用
 
-![图片](resources/全文索引支持UTF8格式_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E7%B4%A2%E5%BC%95%E8%AE%BE%E8%AE%A1/%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95/resources/%E5%85%A8%E6%96%87%E7%B4%A2%E5%BC%95%E6%94%AF%E6%8C%81UTF8%E6%A0%BC%E5%BC%8F_image_003.png)
 
 - iconv使用需要描述符，如果每个Thread自己拥有一个iconv描述符是否会有问题？
 

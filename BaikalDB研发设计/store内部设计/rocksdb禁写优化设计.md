@@ -8,7 +8,7 @@
 
 3. 某个实例stop后，会导致raft追不了日志，恢复后继续install snapshot，导致再次禁写
 
-![图片](resources/rocksdb禁写优化设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/store%E5%86%85%E9%83%A8%E8%AE%BE%E8%AE%A1/resources/rocksdb%E7%A6%81%E5%86%99%E4%BC%98%E5%8C%96%E8%AE%BE%E8%AE%A1_image_001.png)
 
 # 主要解决方案
 

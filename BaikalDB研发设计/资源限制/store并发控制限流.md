@@ -66,7 +66,7 @@ pr：[https://github.com/baidu/BaikalDB/pull/200/files](https://github.com/baidu
 
       - 如果等待sign并发耗时 > 10ms，则认为任务sign并发8已经打满了，该storeReq需要再向全局并发申请一个并发quota了，申请到1个全局并发quota后（sign并发quota依然持有），再读取rocksdb返回数据。
 
-![图片](resources/store并发控制限流_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/store%E5%B9%B6%E5%8F%91%E6%8E%A7%E5%88%B6%E9%99%90%E6%B5%81_image_001.png)
 
    - 多个sign并发打满测试
 

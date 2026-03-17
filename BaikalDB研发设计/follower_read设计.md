@@ -1,6 +1,6 @@
 # follower read设计
 
-![图片](resources/follower_read设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/resources/follower_read%E8%AE%BE%E8%AE%A1_image_001.png)
 
 # DB:
 

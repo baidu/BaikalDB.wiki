@@ -12,7 +12,7 @@
 
 线下测试 256纬向量平均占用 5268 bytes，1000w行 -> **52.68GB**
 
-![图片](resources/FLOAT_VECTOR类型_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_001.png)
 
 
 现在向量数据库一般使用vector类型存储原始向量列，比如：Milvus、火山引擎viking db、baidu vec db等。
@@ -283,29 +283,29 @@ baikaldb 向量索引的weight：
 | 范围 | [0, +∞) | [0, 4] ? | (-∞, +∞) | [-1, 1] |
 | 相似度判断 | 越小越相似 | 越小越相似 | 越大越相似 | 越大越相似 |
 
-| 使用向量索引 | ![图片](resources/FLOAT_VECTOR类型_image_002.png) | ![图片](resources/FLOAT_VECTOR类型_image_003.png) | ![图片](resources/FLOAT_VECTOR类型_image_004.png) | ![图片](resources/FLOAT_VECTOR类型_image_005.png) |
+| 使用向量索引 | ![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_002.png) | ![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_003.png) | ![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_004.png) | ![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_005.png) |
 
 
 其他数据库的向量距离函数：
 
 - tidb：vec_cosine_distance = 1 - cosine_similarity，所以tidb的order by distance都是asc，即越小越相似。
 
-![图片](resources/FLOAT_VECTOR类型_image_006.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_006.png)
 
-![图片](resources/FLOAT_VECTOR类型_image_007.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_007.png)
 
-![图片](resources/FLOAT_VECTOR类型_image_008.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_008.png)
 
 - AnalyticDB for MySQL
 
-![图片](resources/FLOAT_VECTOR类型_image_009.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_009.png)
 
 
 **需要注意：使用向量距离函数order by distance desc/asc必须写对**
 
-![图片](resources/FLOAT_VECTOR类型_image_010.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_010.png)
 
-![图片](resources/FLOAT_VECTOR类型_image_011.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_011.png)
 
 
 **l2_distance(vec1,vec2) 计算 平方欧几里得L2距离**
@@ -322,9 +322,9 @@ CREATE TABLE `test_vec_arr` (
 
 **inner_product(vec1, vec2) 计算内积**
 
-![图片](resources/FLOAT_VECTOR类型_image_012.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_012.png)
 
-![图片](resources/FLOAT_VECTOR类型_image_013.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_013.png)
 
 
 ```sql
@@ -339,9 +339,9 @@ CREATE TABLE `test_vec_arr3` (
 
 **cosine_similarity(vec1, vec2) 计算余弦相似度**
 
-![图片](resources/FLOAT_VECTOR类型_image_014.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_014.png)
 
-![图片](resources/FLOAT_VECTOR类型_image_015.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%90%91%E9%87%8F%E7%B4%A2%E5%BC%95/resources/FLOAT_VECTOR%E7%B1%BB%E5%9E%8B_image_015.png)
 
 
 ```sql

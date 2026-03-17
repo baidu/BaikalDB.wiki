@@ -2,7 +2,7 @@
 
 # 1整体架构
 
-![图片](resources/BaikalDB列存引擎详细设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_001.png)
 
 - 延续现在olap按日期分冷热的机制，热数据存储在SSD，冷数据使用存算分离存储在AFS不支持修改，后续可改造成原生存算分离的存储引擎
 
@@ -65,9 +65,9 @@ message FileMessage {
 
 - 如果cumulatives层最新文件比较大，则只flush raft log
 
-![图片](resources/BaikalDB列存引擎详细设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_002.png)
 
-![图片](resources/BaikalDB列存引擎详细设计_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_003.png)
 
 - minor compaction需要将kv数据排序，全部在内存中完成
 
@@ -81,9 +81,9 @@ message FileMessage {
 
 - cumulatives层文件内有序，base层全局有序，使用小顶堆实现sorted merge
 
-![图片](resources/BaikalDB列存引擎详细设计_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_004.png)
 
-![图片](resources/BaikalDB列存引擎详细设计_image_005.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_005.png)
 
 ## 行转列
 
@@ -97,7 +97,7 @@ page大小：64k ~ 256k
 
 稀疏索引编码：增加前缀用于识别索引kv
 
-![图片](resources/BaikalDB列存引擎详细设计_image_006.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_006.png)
 
 # 4读
 
@@ -105,7 +105,7 @@ page大小：64k ~ 256k
 
 ### **filter node**
 
-![图片](resources/BaikalDB列存引擎详细设计_image_007.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_007.png)
 
 - 将所有条件放到other_condition生成filter node，进行精准过滤
 
@@ -167,7 +167,7 @@ message PossibleIndex {
 
 - 使用min-max索引再次缩小查询的row范围
 
-![图片](resources/BaikalDB列存引擎详细设计_image_008.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_008.png)
 
 - 聚合模型查询时sql语句中都有group by，底层读取parquet时不需要merge
 
@@ -183,27 +183,27 @@ startkey endkey在文件信息中有记录
 
 - parquet文件每一列 page间没有对应关系
 
-![图片](resources/BaikalDB列存引擎详细设计_image_009.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_009.png)
 
 - min-max索引
 
-![图片](resources/BaikalDB列存引擎详细设计_image_010.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_010.png)
 
 - 通过RowGroupPageIndexReader可以获得两类page索引ColumnIndex和OffsetIndex
 
-![图片](resources/BaikalDB列存引擎详细设计_image_011.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_011.png)
 
 - ColumnIndex中可以获得每个page的min-max索引
 
-![图片](resources/BaikalDB列存引擎详细设计_image_012.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_012.png)
 
 - OffsetIndex中有每个PageLocation信息，PageLocation包含page在文件中的偏移和和在rowgroup中的行偏移
 
 ### 读parquet文件
 
-![图片](resources/BaikalDB列存引擎详细设计_image_013.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_013.png)
 
-![图片](resources/BaikalDB列存引擎详细设计_image_014.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_014.png)
 
 补齐新加列
 

@@ -24,7 +24,7 @@ baikaldb执行DML在leader上是先在状态机外并发执行，执行成功后
 
 - write_pre_commit——COMMIT——write_meta_after_commit流程用于判断COMMIT是否执行完成，commit_meta_mutex保证在在COMMIT期间不做open_snapshot，因为我们自定义发送snapshot的数据包括rocksdb的最新数据+事务begin开始的raft log，如果已经执行COMMIT但是write_meta_after_commit还未执行，会导致事务重发，事务DML不幂等会导致数据不一致
 
-![图片](resources/状态机并行apply_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/%E7%8A%B6%E6%80%81%E6%9C%BA%E5%B9%B6%E8%A1%8Capply_image_001.png)
 
 KV模式下操作raft log回放是幂等的，考虑只维护txn_id、applied_index、_data_index，不维护num_table_lines
 

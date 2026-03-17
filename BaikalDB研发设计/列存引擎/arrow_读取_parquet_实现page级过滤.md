@@ -38,7 +38,7 @@ Document.DocId、Document.Links.Backward、Document.Links.Forward、Document.Nam
 
 Repetition Level ≠ max Repetition level表示开始一个新的 record。
 
-![图片](resources/arrow_读取_parquet_实现page级过滤_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/arrow_%E8%AF%BB%E5%8F%96_parquet_%E5%AE%9E%E7%8E%B0page%E7%BA%A7%E8%BF%87%E6%BB%A4_image_001.png)
 
 最多两层，因此max_repetition_level = 2
 
@@ -111,7 +111,7 @@ FileReaderImpl::GetRecordBatchReader GetFieldReaders获取各列的读取器
 
 CloumnReader类图
 
-![图片](resources/arrow_读取_parquet_实现page级过滤_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E/resources/arrow_%E8%AF%BB%E5%8F%96_parquet_%E5%AE%9E%E7%8E%B0page%E7%BA%A7%E8%BF%87%E6%BB%A4_image_002.png)
 
 LeafReader、ExtentionReader、ListReader、StructReader是ColumReader的实现类，内部包含了一个RecordReader
 

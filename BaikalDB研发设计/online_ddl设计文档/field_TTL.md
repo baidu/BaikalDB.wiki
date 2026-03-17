@@ -6,7 +6,7 @@
 
 1. 不支持给存在**不包含ttl列的全局索引**的表添加**指定列的ttl**
 
-![图片](resources/field_TTL_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/field_TTL_image_001.png)
 
 2. ttl列必须not null
 
@@ -186,7 +186,7 @@ baikaldb端评估索引效果时，局部索引需要把 ttl_col >= xxx field_ra
 
 不可行，ttl时间戳在Transaction::begin()内确定，index_selector时获取不到这个时间戳
 
-![图片](resources/field_TTL_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/field_TTL_image_002.png)
 
 这个范围加一个ttl_col >= xxx
 

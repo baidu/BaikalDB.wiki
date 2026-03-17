@@ -2,7 +2,7 @@
 
 ## binlog整体架构
 
-![图片](resources/binlog存储设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E5%AD%98%E5%82%A8%E8%AE%BE%E8%AE%A1_image_001.png)
 
 ## BaikalBinlog模块简介
 
@@ -38,7 +38,7 @@ BaikalDB事务采样2pc算法，一个成功的事务会写两条binlog，一条
 
 TiDB和TafDB将binlog aappend写入本地文件，然后将元数据记录到leveldb或rocksdb。BaikalBinlog的region通过Raft复制，我们将Raft log直接作为binlog存储，在Rocksdb中新开一个binlog column family，ts为key，raft log(即binlog)为value，因为ts单调递增，适合FIFO COMPACTION，虽然value比较大，但是FIFO COMPACTION将所有sst都放在L0，写放大为1（WAL）。Raft log存储示意图如下：
 
-![图片](resources/binlog存储设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E5%AD%98%E5%82%A8%E8%AE%BE%E8%AE%A1_image_002.png)
 
 Raft在on_snapshot_save之后会调用truncate_prefix将snapshot之前的log删除，此处只删除raft log cf中的数据，保留binlog cf中的数据，后续通过FIFO compaction回收。
 
@@ -93,7 +93,7 @@ Binlog client封装baikaldb与baikalbinlog的rpc以及region路由功能，兼�
 
 事务prepare时，prewrite binlog同时发往baikalbinlog模块，为保持两阶段提交的特性，必须保证prepare和prewrite binlog都完成才能进行第二阶段，但是prewrite binlog数据量较大，耗时可能大于prepare，拉低整个事务性能
 
-![图片](resources/binlog存储设计_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E5%AD%98%E5%82%A8%E8%AE%BE%E8%AE%A1_image_003.png)
 
 ## BaikalMeta
 

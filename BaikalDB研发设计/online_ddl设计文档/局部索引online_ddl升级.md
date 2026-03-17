@@ -54,7 +54,7 @@ F1是Google自主研发的分布式数据库，采用计算与存储分离的架
 
 2.lease
 
-![图片](resources/局部索引online_ddl升级_image_001.jpg)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_001.jpg)
 
 [https://zhuanlan.zhihu.com/p/120719499](https://zhuanlan.zhihu.com/p/120719499)
 
@@ -64,7 +64,7 @@ F1是Google自主研发的分布式数据库，采用计算与存储分离的架
 
 ### 论文映射到baikaldb的具体实现
 
-![图片](resources/局部索引online_ddl升级_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_002.png)
 
 在F1论文中，DDL的执行者是F1 servers，所以在节点之间做状态协调时，协调的是F1这个分布式集群组。具体到本项目的实现，DDL的执行者是baikaldb模块，协调baikaldb模块中，这些机器间的索引状态是否满足论文当中提到的同步。
 
@@ -98,7 +98,7 @@ F1是Google自主研发的分布式数据库，采用计算与存储分离的架
 
 现在的设计中，DDL任务的状态跳转仅由meta控制，控制逻辑的具体实现详见模块:src/meta_server/ddl_manager.cpp::add_index_ddlwork(pb::DdlworkInfo& ddl_work)。控制的基本思想如下:
 
-![图片](resources/局部索引online_ddl升级_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_003.png)
 
 ##### 状态变更判定依据:
 
@@ -108,7 +108,7 @@ StatusChangePolicy::should_change()函数:以table_id为粒度，保存当前正
 
 紧跟上一点，所谓schema更新，目的是为了让db和store的索引状态更新。为了清晰说明是怎么做的，我们可以留意SchemFactory::update_table(const pb::SchemaInfo& table)函数。全文搜索这个函数，观察到其调用列表为:
 
-![图片](resources/局部索引online_ddl升级_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_004.png)
 
 db和store模块完成索引schema信息的更新，本质都是通过db和store的心跳上报，上报完了以后，拿取心跳返回的response，处理response来更新schema信息。详细见:BaikalHeartBeat::process_heart_beat_response和Store::process_heart_beat_response。
 
@@ -177,7 +177,7 @@ DDL任务类似于日常的sql查询语句的写入语句，需要生成具体�
 
 增加流程：
 
-![图片](resources/局部索引online_ddl升级_image_005.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_005.png)
 
 要点：
 
@@ -189,7 +189,7 @@ DDL任务类似于日常的sql查询语句的写入语句，需要生成具体�
 
 **执行计划**：
 
-![图片](resources/局部索引online_ddl升级_image_006.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_006.png)
 
 create_txn_dml_node
 
@@ -205,11 +205,11 @@ IS_PUBLIC->IS_WRITE_LOCAL->IS_WRITE_ONLY->IS_DELETE_ONLY->IS_NONE->OP_REMOVE_GLO
 
 添加流程：
 
-![图片](resources/局部索引online_ddl升级_image_007.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_007.png)
 
 执行计划：
 
-![图片](resources/局部索引online_ddl升级_image_008.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%B1%80%E9%83%A8%E7%B4%A2%E5%BC%95online_ddl%E5%8D%87%E7%BA%A7_image_008.png)
 
 - 100条一个batch，返回db最大的record用于路由和扫描
 

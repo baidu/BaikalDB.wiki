@@ -17,7 +17,7 @@ bvar::PerSecond<bvar::Adder<int> > sum_per_second(&sum, 60);
 
 ## 令牌桶使用原理
 
-![图片](resources/BaikalStore流控详细设计_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/BaikalStore%E6%B5%81%E6%8E%A7%E8%AE%BE%E8%AE%A1qos/resources/BaikalStore%E6%B5%81%E6%8E%A7%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_001.png)
 
 ## 令牌桶实现
 
@@ -25,7 +25,7 @@ bvar::PerSecond<bvar::Adder<int> > sum_per_second(&sum, 60);
 
 并发窗口(burst_window)
 
-![图片](resources/BaikalStore流控详细设计_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/BaikalStore%E6%B5%81%E6%8E%A7%E8%AE%BE%E8%AE%A1qos/resources/BaikalStore%E6%B5%81%E6%8E%A7%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_002.png)
 
 下标为物理时间戳。假设限制qps为6w，并发窗口为100ms，则以每100ms6000个的速率产生令牌。
 
@@ -39,7 +39,7 @@ bvar::PerSecond<bvar::Adder<int> > sum_per_second(&sum, 60);
 
 单速双桶策略，可保证承诺速率，并允许一定超额突发尺寸
 
-![图片](resources/BaikalStore流控详细设计_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/BaikalStore%E6%B5%81%E6%8E%A7%E8%AE%BE%E8%AE%A1qos/resources/BaikalStore%E6%B5%81%E6%8E%A7%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_003.png)
 
 CIR (Committed Information Rate)：承诺信息速率
 
@@ -53,7 +53,7 @@ EBS(Extended burst size)：超额突发尺寸，当流量超过CIR之后，允�
 
 多个令牌桶需要实现速率和并发窗口同步更改，定时线程周期性统计baikalStore实例上所有的SQL qps，统计计算，为sql分配速率。余量放在超额令牌桶。
 
-![图片](resources/BaikalStore流控详细设计_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/BaikalStore%E6%B5%81%E6%8E%A7%E8%AE%BE%E8%AE%A1qos/resources/BaikalStore%E6%B5%81%E6%8E%A7%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1_image_004.png)
 
 C桶速率：通过以往qps统计计算
 

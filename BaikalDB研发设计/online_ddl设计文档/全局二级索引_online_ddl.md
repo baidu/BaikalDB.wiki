@@ -6,7 +6,7 @@
 
 名词解释ddl_work一个ddl任务， 可以对应一个或多个region的回写
 
-![图片](resources/全局二级索引_online_ddl_image_001.jpg)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%85%A8%E5%B1%80%E4%BA%8C%E7%BA%A7%E7%B4%A2%E5%BC%95_online_ddl_image_001.jpg)
 
 ## 
 初始化
@@ -87,7 +87,7 @@ message GlobalDdlWorks {
 
 #### 执行计划
 
-![图片](resources/全局二级索引_online_ddl_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/online_ddl%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3/resources/%E5%85%A8%E5%B1%80%E4%BA%8C%E7%BA%A7%E7%B4%A2%E5%BC%95_online_ddl_image_002.png)
 
 WriteBackManagerNode：baikaldb回写管理节点。
 

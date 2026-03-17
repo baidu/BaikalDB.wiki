@@ -15,11 +15,11 @@
 
 ### dml模式
 
-![图片](resources/KV模式_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/KV%E6%A8%A1%E5%BC%8F_image_001.png)
 
 ### kv模式
 
-![图片](resources/KV模式_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1/resources/KV%E6%A8%A1%E5%BC%8F_image_002.png)
 
 BaikalDB计算存储分离设计
 

@@ -60,7 +60,7 @@ baikaldb处理binlog在2PC时，会与binlog_region进行交互，写两条 binl
 
 - Commit binlog/Rollback binlog：prepare成功发Commit binlog，失败发Rollback binlog。
 
-![图片](resources/binlog数据交互设计和优化_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E6%95%B0%E6%8D%AE%E4%BA%A4%E4%BA%92%E8%AE%BE%E8%AE%A1%E5%92%8C%E4%BC%98%E5%8C%96_image_001.png)
 
 ## 0x03 延迟优化
 
@@ -68,7 +68,7 @@ baikaldb处理binlog在2PC时，会与binlog_region进行交互，写两条 binl
 
 之前开启binlog后流程复用全局二级索引流程，使没有全局索引的表binlog延迟加大，目前update的流程为：
 
-![图片](resources/binlog数据交互设计和优化_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E6%95%B0%E6%8D%AE%E4%BA%A4%E4%BA%92%E8%AE%BE%E8%AE%A1%E5%92%8C%E4%BC%98%E5%8C%96_image_002.png)
 
 整个流程会经过7次RTT：
 
@@ -86,7 +86,7 @@ baikaldb处理binlog在2PC时，会与binlog_region进行交互，写两条 binl
 
 **优化逻辑**——局部索引不走全局索引流程5次RTT：
 
-![图片](resources/binlog数据交互设计和优化_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E6%95%B0%E6%8D%AE%E4%BA%A4%E4%BA%92%E8%AE%BE%E8%AE%A1%E5%92%8C%E4%BC%98%E5%8C%96_image_003.png)
 
 - UPDATE：先给primary发送UPDATE请求并返回数据，再给second发送UPDATE请求并返回数据，2次RTT
 
@@ -96,7 +96,7 @@ baikaldb处理binlog在2PC时，会与binlog_region进行交互，写两条 binl
 
 如果第一条DML语句只有1个region时可以再省去1次RTT，pap单region的dml占比80%以上：
 
-![图片](resources/binlog数据交互设计和优化_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/binlog%E8%AE%BE%E8%AE%A1/resources/binlog%E6%95%B0%E6%8D%AE%E4%BA%A4%E4%BA%92%E8%AE%BE%E8%AE%A1%E5%92%8C%E4%BC%98%E5%8C%96_image_004.png)
 
 #### 2.预期效果
 

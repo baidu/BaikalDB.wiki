@@ -63,7 +63,7 @@ CREATE TABLE ts (id INT, purchased DATE)
 
 表ts先按purchased的年份range分区，每个range内再按照purchased的日期进行hash分区，每个range分两个hash，整个表2*3=6个分区
 
-![图片](resources/PARTITION功能二期_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/%E5%88%86%E5%8C%BA%E5%8A%9F%E8%83%BD/resources/PARTITION%E5%8A%9F%E8%83%BD%E4%BA%8C%E6%9C%9F_image_001.png)
 
 # 二、分区管理
 
@@ -218,7 +218,7 @@ PARTITION p1 VALUES LESS THAN(10000)
 );
 ```
 
-![图片](resources/PARTITION功能二期_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/%E5%88%86%E5%8C%BA%E5%8A%9F%E8%83%BD/resources/PARTITION%E5%8A%9F%E8%83%BD%E4%BA%8C%E6%9C%9F_image_002.png)
 
 - 写入时根据写入的record通过hash/range表达式返回的partiton_id写入导对应partition
 
@@ -293,7 +293,7 @@ echo -e "\n"
 
 对于58库的wordinfo这里field_name为userid
 
-![图片](resources/PARTITION功能二期_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/%E5%88%86%E5%8C%BA%E5%8A%9F%E8%83%BD/resources/PARTITION%E5%8A%9F%E8%83%BD%E4%BA%8C%E6%9C%9F_image_003.png)
 
 注意点：
 
@@ -321,7 +321,7 @@ CREATE TABLE ... PARTITION BY HASH( expr) PARTITIONS num;
 
 方案二：为了应对后续对PARTITION进行修改，比如32分区拆为64分区，尽量减少数据迁移，可以考虑使用一致性HASH算法实现分区
 
-![图片](resources/PARTITION功能二期_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/%E5%88%86%E5%8C%BA%E5%8A%9F%E8%83%BD/resources/PARTITION%E5%8A%9F%E8%83%BD%E4%BA%8C%E6%9C%9F_image_004.png)
 
 默认分区数量最大值为1024/8192个，建表时一次性分配1024/8192个BUCKET，用户使用几个分区就激活几个分区。PARTITION BUCKET分配遵循均等分配原则，CREATE TABLE时创建的PARTITION被均等地分配到BUCKET环上，后续新加入的PARTITION被放置在空隙最大的BUCKET区间的中间位置。
 
@@ -547,7 +547,7 @@ PARTITIONS 8
 
 大概流程：
 
-![图片](resources/PARTITION功能二期_image_005.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/meta%E5%8A%9F%E8%83%BD/%E5%88%86%E5%8C%BA%E5%8A%9F%E8%83%BD/resources/PARTITION%E5%8A%9F%E8%83%BD%E4%BA%8C%E6%9C%9F_image_005.png)
 
 # 七、参加资料
 

@@ -52,7 +52,7 @@ create_sql_stat( )新建sql对应的统计信息结构SqlStatistics，完成该�
 
 - pvback登录e0，选择大表wordinfo_for_yms_test和userinfo20
 
-![图片](resources/限制单store上region并发数_image_001.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/%E9%99%90%E5%88%B6%E5%8D%95store%E4%B8%8Aregion%E5%B9%B6%E5%8F%91%E6%95%B0_image_001.png)
 
 - 
 
@@ -60,17 +60,17 @@ region数量是502个满足多store多region的情况。
 
 完成全表扫描，select * from wordinfo_for_yms_test 观测e0集群下baikalStore的情况。
 
-![图片](resources/限制单store上region并发数_image_002.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/%E9%99%90%E5%88%B6%E5%8D%95store%E4%B8%8Aregion%E5%B9%B6%E5%8F%91%E6%95%B0_image_002.png)
 
 测试监控的结果为(集群:opera-e0-baikalStore-000-bj.FENGCHAO.dbl)
 
-![图片](resources/限制单store上region并发数_image_003.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/%E9%99%90%E5%88%B6%E5%8D%95store%E4%B8%8Aregion%E5%B9%B6%E5%8F%91%E6%95%B0_image_003.png)
 
 - 测试结论描述:
 
 线下e0的store集群，执行扫描全表的操作以后，观察bthread CPU等指标，未发现显著的异常，限定并发后store不会出现打满的情况。
 
-![图片](resources/限制单store上region并发数_image_004.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/%E9%99%90%E5%88%B6%E5%8D%95store%E4%B8%8Aregion%E5%B9%B6%E5%8F%91%E6%95%B0_image_004.png)
 
 其中，签名"17527277232940891418"对应了扫描全表wordinfo_for_yms_test的sql，并发数被限制。其余的签名对应的sql当第一次发送时，涉及多store多region情况时，并发数被限制，符合我们设计的时候的预期，设计预期是避免业务有时误发系统未知的大sql时，限制并发量避免打满。
 
@@ -80,11 +80,11 @@ region数量是502个满足多store多region的情况。
 
 测试sql如下：select rstat from (select * from userinfo where userid>=100009)as t1;  选择表为userinfo表，扫描全表后的执行结果为如下，单store受到并发限制:
 
-![图片](resources/限制单store上region并发数_image_005.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/%E9%99%90%E5%88%B6%E5%8D%95store%E4%B8%8Aregion%E5%B9%B6%E5%8F%91%E6%95%B0_image_005.png)
 
 store集群的整体情况如下:
 
-![图片](resources/限制单store上region并发数_image_006.png)
+![图片](https://raw.githubusercontent.com/wiki/baidu/BaikalDB/BaikalDB%E7%A0%94%E5%8F%91%E8%AE%BE%E8%AE%A1/%E8%B5%84%E6%BA%90%E9%99%90%E5%88%B6/resources/%E9%99%90%E5%88%B6%E5%8D%95store%E4%B8%8Aregion%E5%B9%B6%E5%8F%91%E6%95%B0_image_006.png)
 
 # 
 四:子查询分段统计代码调整
