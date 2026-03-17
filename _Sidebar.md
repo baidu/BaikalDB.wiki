@@ -34,9 +34,6 @@
 * [使用说明](https://github.com/baidu/BaikalDB/wiki/Baikal-Client-Usage)
 
 ## Design Documment
-* [分布式事务实现](https://github.com/baidu/BaikalDB/wiki/Transaction)
-* [列式存储引擎](https://github.com/baidu/BaikalDB/wiki/Column-Store)
-* [sql闪回](https://github.com/baidu/BaikalDB/wiki/sql%E9%97%AA%E5%9B%9E)
 * MPP
    - [MPP架构](https://github.com/baidu/BaikalDB/wiki/MPP%E6%9E%B6%E6%9E%84)
    - [MergeSort_SortMergeJoin](https://github.com/baidu/BaikalDB/wiki/MergeSort_SortMergeJoin)
@@ -84,6 +81,7 @@
    - [分布式事务问题总结](https://github.com/baidu/BaikalDB/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E4%BA%8B%E5%8A%A1%E9%97%AE%E9%A2%98%E6%80%BB%E7%BB%93)
    - [状态机并行apply](https://github.com/baidu/BaikalDB/wiki/%E7%8A%B6%E6%80%81%E6%9C%BA%E5%B9%B6%E8%A1%8Capply)
 * 列存引擎
+   - [列式存储CStore](https://github.com/baidu/BaikalDB/wiki/Column-Store)
    - [BaikalDB列存引擎概要设计](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E6%A6%82%E8%A6%81%E8%AE%BE%E8%AE%A1)
    - [BaikalDB列存引擎详细设计](https://github.com/baidu/BaikalDB/wiki/BaikalDB%E5%88%97%E5%AD%98%E5%BC%95%E6%93%8E%E8%AF%A6%E7%BB%86%E8%AE%BE%E8%AE%A1)
    - [arrow_读取_parquet_实现page级过滤](https://github.com/baidu/BaikalDB/wiki/arrow_%E8%AF%BB%E5%8F%96_parquet_%E5%AE%9E%E7%8E%B0page%E7%BA%A7%E8%BF%87%E6%BB%A4)
@@ -130,6 +128,7 @@
    - [follower_read设计](https://github.com/baidu/BaikalDB/wiki/follower_read%E8%AE%BE%E8%AE%A1)
    - [优化or逻辑不使用索引](https://github.com/baidu/BaikalDB/wiki/%E4%BC%98%E5%8C%96or%E9%80%BB%E8%BE%91%E4%B8%8D%E4%BD%BF%E7%94%A8%E7%B4%A2%E5%BC%95)
    - [快速建表](https://github.com/baidu/BaikalDB/wiki/%E5%BF%AB%E9%80%9F%E5%BB%BA%E8%A1%A8)
+   - [sql闪回](https://github.com/baidu/BaikalDB/wiki/sql%E9%97%AA%E5%9B%9E)
 
 ## Perfomance
 * [性能测试](https://github.com/baidu/BaikalDB/wiki/Sysbench)
