@@ -171,6 +171,8 @@
 ## Information
 * [Change Log](https://github.com/baidu/BaikalDB/wiki/Change-Log)
 * [flex&bison学习](https://github.com/baidu/BaikalDB/wiki/flex-&-bsion%E6%80%BB%E7%BB%93)
+* [asan分析内存问题](https://github.com/baidu/BaikalDB/wiki/asan%E5%88%86%E6%9E%90%E5%86%85%E5%AD%98%E9%97%AE%E9%A2%98)
+
 
 
 
