@@ -16,9 +16,22 @@
 
 ### 异常case解决方案
 
-方案编号方案一方案二复制解决方案leader：加锁 → 执行 → raft复制 → on_apply(do nothing)follower: on_apply → 不加锁 → 执行leader：加锁 → 执行 → raft复制 → on_apply(do nothing)follower: on_apply → 加锁 → 执行重启解决方案重放raft logrollback + follow_up(此种方式也需要重放日志，否则实现困难)重放raft logcase1leader重启leader重放raft log，不影响followerbaikaldb再次发送指令,返回follow_up,重发所有事务指令，follower再次收到begin将旧事务rollbackleader重放raft log加锁执行case2follower重启follower重放raft log，不加锁执行重放raft log(同左) or 从leader获取该事务所有指令(实现较困难)follower重放raft log加锁执行case3leader → followeron_leader_stop中，事务先rollback，再重放raft log不加锁执行on_leader_stop中，事务先rollback，等待新leader follow_up重做事务。如果此时新leader已经执行完重做事务，该follower需要从leader获取事务指令（同case2）leader和follower都会加锁，所以无须执行其他特殊操作case4follower → leader(case3、4会同时发生)on_leader_start中事务先rollback，再重放raft log加锁执行on_leader_start中事务先rollback，baikaldb再次访问，返回follow_up，等待所有指令重发leader和follower都会加锁，所以无须执行其他特殊操作
-case5leader重启并且转为follower(case1 + case3)重放raft log不加锁执行同case2follower重放raft log加锁执行case6add peersnapshaot_load + case2解决方案snapshaot_load + case2解决方案snapshaot_load + case2解决方案case7幂等性因为重启恢复会重放raft log，遇到相同seq_id直接跳过即可遇到相同seq_id,rollback + follow_up重做事务因为重启恢复会重放raft log，遇到相同seq_id直接跳过即可case8region分裂需要获取事务相关的所有raft log，发送到新region执行
-需要获取事务相关的所有raft log，发送到新region执行
+<meta charset="UTF-8"><meta charset="UTF-8"><div class="mp-table-align"><div class="mp-table-wrapper"><div data-slate-node="element" style="padding-left:0px" class="mp-table-container">
+方案编号 | 方案一 | 方案二
+-- | -- | --
+复制解决方案 | leader：加锁 → 执行 → raft复制 → on_apply(do nothing)follower: on_apply → 不加锁 → 执行 | leader：加锁 → 执行 → raft复制 → on_apply(do nothing)follower: on_apply → 加锁 → 执行
+重启解决方案 | 重放raft log | rollback + follow_up(此种方式也需要重放日志，否则实现困难) | 重放raft log
+case1leader重启 | leader重放raft log，不影响follower | baikaldb再次发送指令,返回follow_up,重发所有事务指令，follower再次收到begin将旧事务rollback | leader重放raft log加锁执行
+case2follower重启 | follower重放raft log，不加锁执行 | 重放raft log(同左) or 从leader获取该事务所有指令(实现较困难) | follower重放raft log加锁执行
+case3leader → follower | on_leader_stop中，事务先rollback，再重放raft log不加锁执行 | on_leader_stop中，事务先rollback，等待新leader follow_up重做事务。如果此时新leader已经执行完重做事务，该follower需要从leader获取事务指令（同case2） | leader和follower都会加锁，所以无须执行其他特殊操作
+case4follower → leader(case3、4会同时发生) | on_leader_start中事务先rollback，再重放raft log加锁执行 | on_leader_start中事务先rollback，baikaldb再次访问，返回follow_up，等待所有指令重发 | leader和follower都会加锁，所以无须执行其他特殊操作
+case5leader重启并且转为follower(case1 + case3) | 重放raft log不加锁执行 | 同case2 | follower重放raft log加锁执行
+case6add peer | snapshaot_load + case2解决方案 | snapshaot_load + case2解决方案 | snapshaot_load + case2解决方案src/raft/rocksdb_file_system_adaptor.cpp会复制没commit的log到meta_cf里
+case7幂等性 | 因为重启恢复会重放raft log，遇到相同seq_id直接跳过即可 | 遇到相同seq_id,rollback + follow_up重做事务 | 因为重启恢复会重放raft log，遇到相同seq_id直接跳过即可
+case8region分裂 | 需要获取事务相关的所有raft log，发送到新region执行 |   | 需要获取事务相关的所有raft log，发送到新region执行
+  |   |   |  
+
+</div><div class="mp-table-serialize-flag"><br/></div></div></div><span data-morpho-doc-data='{"token":"eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIiwiYXBwSWQiOjEsInVpZCI6IlMzamV3dmo3NEwiLCJkb2NJZCI6IndnbHVhZGRGQzZnRHlKIn0..eTMVsTm3B6S0bGMV.diZv2wyHOPikUSYelDe2KGxQbpJwnqMEa_AiaaOCpg_hMKu0Nrqp9r5lRx7Wy-F3Dxt09PRzZSiqtZlV4n21n1loVyV2eJvdjAYyIzKqnTKaDcKcrOYvgGRv1o6vb6QZMz5-MoCA3SLaiPurt3gmCYslC50QRigEXlLHBW9M9Sedp9xK-3218nhlC9WW5awvr2ZHlLS7g437ixvfvO-9DpXtiw.-XDKl8D74ArvEA_imEsvlA","appId":"1"}' class='mp-morpho-clipboard-doc-data' data-morpho-infoflow-supported-styles="true">﻿</span>
 
 ### 总结
 
